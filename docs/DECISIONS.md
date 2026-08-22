@@ -426,3 +426,38 @@ pipeline run happened to have been made first.
 - **D3, domain.** Deferred by the decision doc itself until D1 returns.
 - **§8 rewrite.** Conditional on the D1 outcome, which is not settled.
 - **Approaching Prosper Canada.** Outward-facing. Owner's call.
+
+
+---
+
+## 10. Closed
+
+### D60 — Project halted, 2026-08-22 *(resolves D1)*
+The owner settled D1 from the Wayfinder's and Compass's own published content: the
+prerequisite edges are populated, the gateway set is stated, retroactivity is covered, and
+their figures are current. Outcome one under the pre-committed rule. Stop, and contribute
+upstream.
+
+Two findings corrected against this build's evaluation, both recorded in
+`COMPASS-EVALUATION.md`: Q5 was wrong at the parent level, and DTC retroactivity is theirs
+as well. The evaluation's method — static fetch only — was too narrow, and its
+"capability confirmed, edge unconfirmed" conclusion was an artefact of that limit rather
+than a finding about their product.
+
+**What was deliberately not done on halting:**
+- The three PDF permalink hunts (D49) and the $6,032 sourcing (D55) are abandoned. Both
+  serve content that should not be authored.
+- §8 of `build-doc.md` was not rewritten. There is no positioning left to rewrite it to.
+- No niche was hunted for. The pre-committed rule exists precisely to stop a project
+  surviving past the point where it should, and searching for a narrower surviving claim
+  after the fact is how that happens.
+
+**What survives:** the CDB clawback fear in Ontario. Neither of their tools names it, it is
+a barrier rather than an information gap, and Ontario's news release of 27 May 2025 is a
+primary source for the answer. Drafted as `PROSPER-CANADA-NOTE.md`. **Not sent** — that is
+the owner's action.
+
+**Unverifiable from here:** the permalink for that Ontario release. `news.ontario.ca` is a
+JavaScript application returning an identical shell for every path, including invented
+ones, so a 200 proves nothing. The note carries a marked placeholder rather than a guessed
+URL.
