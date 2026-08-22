@@ -46,10 +46,15 @@
     return graph.nodes.filter(function (n) { return n.id === id; })[0];
   }
 
+  // "Already has it" has one definition, and it lives in the content model.
+  function satisfied(id, given) {
+    var node = byId(id);
+    if (!node) return false;
+    return node.satisfied_when.some(function (clause) { return clauseMatches(clause, given); });
+  }
+
   function excluded(node, given) {
-    return node.excluded_by.some(function (blocker) {
-      return blocker === "odsp" && given.q_odsp_status === "receiving";
-    });
+    return node.excluded_by.some(function (blocker) { return satisfied(blocker, given); });
   }
 
   function surfaced(given) {
@@ -108,13 +113,6 @@
     // Anything left is in a cycle. Validation blocks that at build time; append rather
     // than silently dropping a program from someone's plan.
     return result.concat(Object.keys(incoming));
-  }
-
-  function satisfied(depId, given) {
-    if (depId === "dtc") return given.q_dtc_status === "approved";
-    if (depId === "file-tax-return") return given.q_filed_return === "yes";
-    if (depId === "odsp") return given.q_odsp_status === "receiving";
-    return false;
   }
 
   function esc(text) {

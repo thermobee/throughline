@@ -23,21 +23,43 @@ third_party:
     state the expected duration explicitly. And ask for a copy of what they submit.
 timeline:
   note: "The medical determination can take months. Start it before you need the money, and apply to the Trillium Drug Program in the meantime."
+satisfied_when:
+  - q_odsp_status: [receiving]
 surface_when:
   - q_odsp_status: [never, unsure, denied]
     q_ontario: ["yes"]
     q_impairment_duration: [year-plus, unsure]
 claims:
   - id: odsp-single-max
-    label: Single-person maximum for basic needs and shelter
-    value: "$1,408/month"
+    label: Single-person maximum for basic needs and shelter combined
+    value: "$1,436/month"
     kind: amount
-    effective: "2025-07-01"
+    effective: "2026-07-01"
     volatile: annual
+    next_adjustment: "2027-07-01"
     source: odsp-ontario-ca
-    verified: "2025-07-01"
-    note: "Figure is from July 2025 and is the oldest headline amount in this tool. Verify before quoting."
-sources: [odsp-ontario-ca, odsp-eligibility-ontario-ca, odsp-ddp-ontario-ca, odsp-directives-ontario-ca]
+    verified: "2026-08-21"
+    note: "A maximum, not an entitlement. 1.9% inflation adjustment on 2026-07-01."
+  - id: odsp-basic-needs
+    label: Basic needs component, single person
+    value: "$825/month"
+    kind: amount
+    effective: "2026-07-01"
+    volatile: annual
+    next_adjustment: "2027-07-01"
+    source: odsp-shelter-directive
+    verified: "2026-08-21"
+  - id: odsp-shelter-max
+    label: Shelter component, single person
+    value: "$611/month"
+    kind: amount
+    effective: "2026-07-01"
+    volatile: annual
+    next_adjustment: "2027-07-01"
+    source: odsp-shelter-directive
+    verified: "2026-08-21"
+    note: "Capped at actual housing cost."
+sources: [odsp-ontario-ca, odsp-eligibility-ontario-ca, odsp-ddp-ontario-ca, odsp-directives-ontario-ca, odsp-basic-needs-directive, odsp-shelter-directive]
 ---
 
 ## What it is
@@ -81,9 +103,13 @@ process, not after.
 This tool does not attempt to list the prescribed classes, because they change and getting
 them subtly wrong here would be worse than not saying them. Read the source page.
 
-## Amount
+## Amount, and why the headline number misleads
 
-The single-person maximum for basic needs and shelter is the headline number people ask
-for first, and it is also the oldest figure in this tool. It has not been re-verified
-recently enough to quote, so it is withheld here rather than stated and wrong. Take it
-from the ontario.ca page below.
+A single person can receive up to $1,436/month for basic needs and shelter combined: a
+$825 basic needs component plus a shelter component of up to $611.
+
+**The shelter half is capped at what housing actually costs.** Someone whose rent is below
+the cap receives their rent, not the maximum. The headline figure is a ceiling, not an
+entitlement, and quoting it without that qualifier sets up an expectation the program will
+not meet. A person told they will receive the maximum and then paid less has been misled
+by the summary, not by the ministry.

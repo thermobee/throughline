@@ -8,6 +8,8 @@ to notice when the *stated rules* change.
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 from html.parser import HTMLParser
 
 IGNORED_TAGS = {"script", "style", "noscript", "svg", "head"}
@@ -53,7 +55,7 @@ def to_text(html: str) -> str:
     return "\n".join(line.strip() for line in text.splitlines() if line.strip())
 
 
-MONEY = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?")
+MONEY = re.compile(r"\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?\d+(?:\.\d{2})?")
 PERCENT = re.compile(r"\b\d{1,3}(?:\.\d+)?\s?%")
 
 
@@ -66,3 +68,42 @@ def figures(text: str) -> set[str]:
     return {m.group(0).replace(" ", "") for m in MONEY.finditer(text)} | {
         m.group(0).replace(" ", "") for m in PERCENT.finditer(text)
     }
+
+
+class PdfExtractionUnavailable(RuntimeError):
+    """No PDF text extractor on this machine. Fatal for tier-2 sources rather than
+    silently skipped: build-doc.md s9 names the TDP guide and the ISAC health benefits
+    guide as PDF-only, and a source that cannot be read cannot be watched."""
+
+
+PDFTOTEXT = "pdftotext"
+
+
+def pdf_available() -> bool:
+    return shutil.which(PDFTOTEXT) is not None
+
+
+def pdf_to_text(data: bytes) -> str:
+    """Reduce a PDF to comparable text.
+
+    Uses poppler's pdftotext rather than a Python PDF library: it is better at layout,
+    and it keeps the dependency list at three packages. The pipeline degrades loudly
+    when it is absent instead of pretending a PDF source is unchanged.
+    """
+    if not pdf_available():
+        raise PdfExtractionUnavailable(
+            "pdftotext not found. Install poppler-utils to watch PDF sources."
+        )
+    result = subprocess.run(
+        [PDFTOTEXT, "-layout", "-nopgbrk", "-", "-"],
+        input=data, capture_output=True, timeout=120,
+    )
+    if result.returncode != 0:
+        raise PdfExtractionUnavailable(result.stderr.decode("utf-8", errors="replace")[:400])
+    text = result.stdout.decode("utf-8", errors="replace")
+    # Rate tables are the reason these sources matter, and pdftotext pads them with
+    # runs of spaces that shift whenever a column widens. Collapse before hashing.
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    for pattern in NOISE_PATTERNS:
+        text = pattern.sub("<volatile>", text)
+    return "\n".join(line.strip() for line in text.splitlines() if line.strip())

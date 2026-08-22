@@ -42,7 +42,10 @@ def _cmd_build(args) -> int:
             print(finding, file=sys.stderr)
         print(f"\nrefusing to build: {len(hard)} content errors", file=sys.stderr)
         return 1
-    output = build_site(corpus)
+    output = build_site(corpus, include_unreviewed=args.include_unreviewed)
+    held = [s.id for s in corpus.scripts.values() if not s.publishable]
+    if held and not args.include_unreviewed:
+        print(f"withheld pending clinical review: {', '.join(sorted(held))}")
     print(f"built {output}")
     return 0
 
@@ -137,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
     p_validate.set_defaults(func=_cmd_validate)
 
     p_build = subparsers.add_parser("build", help="render the static site")
+    p_build.add_argument(
+        "--include-unreviewed",
+        action="store_true",
+        help="also render scripts awaiting clinical review (for reviewers, not for publishing)",
+    )
     p_build.set_defaults(func=_cmd_build)
 
     p_check = subparsers.add_parser("check", help="run the questionnaire in the terminal")

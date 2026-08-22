@@ -41,32 +41,66 @@ sources:
     http_verified: 2026-08-21
     note: Page last updated 2026-08-19 per build-doc.md s5.1.
 
-  - id: canada-gazette-ii-cdb
-    title: "Canada Gazette, Part II - Canada Disability Benefit Regulations (amendments)"
-    url: https://gazette.gc.ca/rp-pr/publications-eng.html
-    publisher: Government of Canada
+  - id: esdc-cdb-programme
+    title: Canada Disability Benefit programme page (ESDC)
+    url: https://www.canada.ca/en/employment-social-development/programs/disability-benefit.html
+    publisher: Employment and Social Development Canada
     tier: 1
     format: html
     cadence: continuous
-    retrieved: 2026-07-01
+    retrieved: 2026-08-21
     http_verified: 2026-08-21
     note: >-
-      Cited in build-doc.md s5.1 for the 2026-07-01 issue carrying the $150 supplement.
-      URL is the publications index, not a deep link; the pipeline watches the index.
+      Describes the regulatory amendment carrying the $150 certification supplement
+      directly. Replaces the Canada Gazette publications index, which was a listing
+      page rather than a citation.
 
   - id: finance-release-2026-05-29
-    title: Department of Finance news release, 2026-05-29
-    url: https://www.canada.ca/en/department-finance/news.html
+    title: >-
+      Secretary of State Long highlights actions to make it easier to access the
+      Disability Tax Credit
+    url: https://www.canada.ca/en/department-finance/news/2026/05/secretary-of-state-long-highlights-actions-to-make-it-easier-to-access-the-disability-tax-credit.html
     publisher: Department of Finance Canada
     tier: 1
     format: html
     cadence: ad-hoc
-    retrieved: 2026-05-29
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Carries the 2026 DTC amounts. Permalink resolved 2026-08-21, replacing the news index.
+
+  - id: cdb-amount-canada-ca
+    title: Canada Disability Benefit - How much you could receive
+    url: https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html
+    publisher: Employment and Social Development Canada
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
     http_verified: 2026-08-21
     note: >-
-      Cited in build-doc.md s5.1 for the 2026 DTC amounts. Deep link not recorded in the
-      build doc; registry points at the news index pending a verified permalink.
-      See docs/SOURCES.md "Unresolved" .
+      Carries the maximum, both income thresholds and the worked examples. The parent
+      CDB page carries no dollar figures at all, which is why claims cite this page.
+
+  - id: odsp-basic-needs-directive
+    title: "ODSP policy directive 6.1 - Basic needs calculation"
+    url: https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/61-basic-needs
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: odsp-shelter-directive
+    title: "ODSP policy directive 6.2 - Shelter calculation"
+    url: https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/62-shelter-calculation
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Carries the shelter maximum and the rule that it is capped at actual housing cost.
 
   - id: rdsp-canada-ca
     title: Registered Disability Savings Plan (RDSP) - Canada.ca
@@ -203,15 +237,31 @@ sources:
     retrieved: 2026-08-21
     http_verified: 2026-08-21
 
-  - id: cbc-clawback-2025-06-20
-    title: "CBC news report on provincial clawback pledges against the CDB"
-    url: https://www.cbc.ca/news
+  - id: cbc-ontario-no-clawback-2025-05-28
+    title: "Ontario won't claw back federal disability benefit"
+    url: https://www.cbc.ca/news/canada/ottawa/ontario-won-t-claw-back-federal-disability-benefit-1.7538517
     publisher: CBC News
     tier: 3
     format: html
     cadence: static
-    retrieved: 2025-06-20
+    retrieved: 2026-08-21
     http_verified: 2026-08-21
+    fetch: manual
     note: >-
-      Cited in build-doc.md s5.1. Secondary (journalistic) source, not government.
-      Deep link not recorded in the build doc. See docs/SOURCES.md "Unresolved".
+      Ontario-specific and directly sourced. Replaces a national "all provinces except
+      Alberta" claim that was both inaccurate and broader than an Ontario tool needs.
+      cbc.ca times out for our identified bot client while serving browsers, so this is
+      re-verified by hand rather than by presenting a false user-agent.
+      Secondary journalistic source: wanted, a provincial or federal confirmation.
+
+  - id: cbc-cdb-applications-2025
+    title: Canada Disability Benefit applications open
+    url: https://www.cbc.ca/news/politics/canada-disability-benefit-program-applications-1.7567191
+    publisher: CBC News
+    tier: 3
+    format: html
+    cadence: static
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    fetch: manual
+    note: cbc.ca blocks our identified bot client. Re-verified by hand.

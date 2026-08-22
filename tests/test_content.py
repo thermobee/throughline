@@ -40,6 +40,54 @@ class TestContent(unittest.TestCase):
             with self.subTest(claim=claim.id):
                 self.assertNotEqual(claim.display_value(today), claim.value)
 
+    def test_annual_claims_declare_their_adjustment_date(self):
+        """DECISIONS-ON-OPEN-QUESTIONS D5: an indexed figure with no known adjustment
+        date is one the freshness pipeline cannot do its job for."""
+        for node, claim in self.corpus.claims():
+            if claim.volatile == "annual":
+                with self.subTest(claim=f"{node.id}/{claim.id}"):
+                    self.assertIsNotNone(claim.next_adjustment)
+                    self.assertGreater(claim.next_adjustment, claim.verified)
+
+    def test_staleness_keys_on_the_adjustment_date_not_age(self):
+        odsp = self.corpus.nodes["odsp"]
+        claim = next(c for c in odsp.claims if c.id == "odsp-single-max")
+        # Fresh the day of the next adjustment, stale the day after, however recently
+        # it was verified.
+        self.assertFalse(claim.is_stale(claim.next_adjustment))
+        self.assertTrue(claim.is_stale(claim.next_adjustment + dt.timedelta(days=1)))
+
+    def test_sources_are_permalinks_not_indexes(self):
+        """DECISIONS-ON-OPEN-QUESTIONS D7: a citation that requires the reader to go
+        hunting is not a citation."""
+        from throughline.validate import _sources_are_permalinks
+
+        self.assertEqual(_sources_are_permalinks(self.corpus), [])
+
+    def test_unreviewed_scripts_are_not_published(self):
+        """DECISIONS-ON-OPEN-QUESTIONS D6."""
+        for script in self.corpus.scripts.values():
+            if script.clinical_review != "approved":
+                with self.subTest(script=script.id):
+                    self.assertFalse(script.publishable)
+                    for node in self.corpus.nodes.values():
+                        self.assertNotIn(script, self.corpus.scripts_for(node.id))
+
+    def test_satisfied_state_is_data_not_code(self):
+        """DECISIONS-ON-OPEN-QUESTIONS D10: no hardcoded node ids in the evaluator."""
+        import inspect
+
+        from throughline import checks, graph
+
+        for module in (graph, checks):
+            source = inspect.getsource(module)
+            for node_id in ("\"dtc\"", "'dtc'", "\"odsp\"", "'odsp'", "file-tax-return"):
+                self.assertNotIn(
+                    node_id, source,
+                    f"{module.__name__} hardcodes a node id; it belongs in satisfied_when",
+                )
+        self.assertTrue(self.corpus.nodes["dtc"].satisfied_when)
+
     def test_gateway_node_actually_gates_something(self):
         for node in self.corpus.nodes.values():
             if node.gateway:

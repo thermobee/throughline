@@ -63,13 +63,65 @@ class TestCadence(unittest.TestCase):
                 self.assertIn(source.cadence, CADENCE_DAYS)
 
 
+class TestClaimSupport(unittest.TestCase):
+    """DECISIONS.md D54/D55: a claim must be carried by the page it cites."""
+
+    def setUp(self):
+        self.corpus = load_corpus()
+
+    def test_unconfirmed_claims_are_withheld_whatever_the_dates(self):
+        today = dt.date(2026, 8, 21)
+        for node, claim in self.corpus.claims():
+            if claim.support != "confirmed":
+                with self.subTest(claim=claim.id):
+                    self.assertFalse(claim.is_stale(today))  # fresh by date
+                    self.assertIn("Withheld", claim.display_value(today))  # withheld anyway
+
+    def test_claim_check_catches_a_figure_missing_from_its_source(self):
+        """Deterministic: writes its own snapshots rather than depending on a prior
+        pipeline run, so it runs identically in CI where none exist."""
+        import tempfile
+        from pathlib import Path
+
+        from throughline.pipeline.report import check_claims_against_snapshots
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            # Give every cited source a snapshot containing its claim's own figures,
+            # except one, which gets a page that does not mention them.
+            victim = None
+            for node, claim in self.corpus.claims():
+                if victim is None and figures(claim.value):
+                    victim = f"{node.id}/{claim.id}"
+                    (tmp / f"{claim.source}.txt").write_text("this page states no amounts")
+                    continue
+                path = tmp / f"{claim.source}.txt"
+                path.write_text(path.read_text() + " " + claim.value if path.exists() else claim.value)
+
+            unsupported, unverifiable = check_claims_against_snapshots(self.corpus, tmp)
+            self.assertEqual(unverifiable, [], "every source had a snapshot written")
+            self.assertTrue(any(line.startswith(victim) for line in unsupported), unsupported)
+
+    def test_a_missing_snapshot_is_reported_not_silently_passed(self):
+        """A claim that was never checked must not look like a claim that passed."""
+        import tempfile
+        from pathlib import Path
+
+        from throughline.pipeline.report import check_claims_against_snapshots
+
+        with tempfile.TemporaryDirectory() as tmp:
+            unsupported, unverifiable = check_claims_against_snapshots(self.corpus, Path(tmp))
+            self.assertEqual(unsupported, [])
+            self.assertTrue(unverifiable, "no snapshots at all must report as unchecked")
+
+
 class TestReport(unittest.TestCase):
     def setUp(self):
         self.corpus = load_corpus()
 
     def test_report_names_what_breaks(self):
         """A caseworker reading a diff needs to know which assertions depend on it."""
-        citing = claims_citing(self.corpus, "cdb-canada-ca")
+        citing = claims_citing(self.corpus, "cdb-amount-canada-ca")
         self.assertTrue(citing)
         self.assertTrue(any("cdb-max-monthly" in c for c in citing))
 
@@ -84,8 +136,23 @@ class TestReport(unittest.TestCase):
         self.assertNotIn("updated content", report.lower())
 
     def test_quiet_run_says_so(self):
+        """Quiet means nothing fetched changed AND no claim is unsupported. The live
+        corpus currently has one unsupported claim, so an empty corpus is used to
+        exercise the quiet path."""
+        from throughline.content import Corpus
+
+        empty = Corpus(nodes={}, sources={}, checks=[], questions=[], scripts={})
+        self.assertIn("No change. No action.", render_report(empty, [], dt.date(2026, 8, 21)))
+
+    def test_an_unchecked_claim_keeps_the_run_noisy(self):
+        """Whether snapshots exist or not, the live corpus must not report as quiet:
+        either a claim is unsupported, or it has not been checked."""
         report = render_report(self.corpus, [], dt.date(2026, 8, 21))
-        self.assertIn("No change. No action.", report)
+        self.assertNotIn("No change. No action.", report)
+        self.assertTrue(
+            "CLAIMS NOT FOUND ON THE PAGE THEY CITE" in report
+            or "COULD NOT CHECK" in report
+        )
 
 
 if __name__ == "__main__":

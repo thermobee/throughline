@@ -18,6 +18,8 @@ third_party:
   who: "None required, though a CVITP volunteer can file it at no cost"
   produces: "A filed and assessed return for each year"
   ask_for: "Ask the clinic to confirm which years are outstanding before filing."
+satisfied_when:
+  - q_filed_return: ["yes"]
 surface_when:
   - q_filed_return: ["no", unsure]
 claims: []

@@ -32,6 +32,7 @@ claims:
     kind: amount
     effective: "2026-08-01"
     volatile: annual
+    next_adjustment: "2027-08-01"
     source: tdp-ontario-ca
     verified: "2026-08-21"
   - id: tdp-program-year
@@ -40,6 +41,7 @@ claims:
     kind: rule
     effective: "2026-08-01"
     volatile: annual
+    next_adjustment: "2027-08-01"
     source: tdp-ontario-ca
     verified: "2026-08-21"
   - id: tdp-deadline
@@ -48,6 +50,7 @@ claims:
     kind: deadline
     effective: "2026-08-01"
     volatile: annual
+    next_adjustment: "2027-08-01"
     source: tdp-ontario-ca
     verified: "2026-08-21"
 sources: [tdp-ontario-ca, drug-coverage-ontario-ca]

@@ -15,6 +15,14 @@
     "status": 200,
     "url": "https://gazette.gc.ca/rp-pr/publications-eng.html"
   },
+  "cdb-amount-canada-ca": {
+    "cadence": "annual-jan-jul",
+    "fetched": "2026-08-21",
+    "reviewed_sha256": null,
+    "sha256": "787a577de8d0cfc7ce87709816b1908b5c6387156b2c6ce6f4a4e389efff5fc9",
+    "status": 200,
+    "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html"
+  },
   "cdb-canada-ca": {
     "cadence": "annual-jan-jul",
     "fetched": "2026-08-21",
@@ -55,13 +63,29 @@
     "status": 200,
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html"
   },
+  "esdc-cdb-programme": {
+    "cadence": "continuous",
+    "fetched": "2026-08-21",
+    "reviewed_sha256": null,
+    "sha256": "3d50ab2835ed162a66e90cd0a7ff680ffc117dc5cafc2ee762945fe56f8f66a3",
+    "status": 200,
+    "url": "https://www.canada.ca/en/employment-social-development/programs/disability-benefit.html"
+  },
   "finance-release-2026-05-29": {
     "cadence": "ad-hoc",
     "fetched": "2026-08-21",
     "reviewed_sha256": null,
-    "sha256": "885f3577bef3f54e3dfef04025ff7618e6beb5da01db7afed5666a30f15c41c9",
+    "sha256": "ae25c3b6d1ff197e08e41b1986ef119df92ac72aacff3a45b038e6dde3d24d92",
     "status": 200,
-    "url": "https://www.canada.ca/en/department-finance/news.html"
+    "url": "https://www.canada.ca/en/department-finance/news/2026/05/secretary-of-state-long-highlights-actions-to-make-it-easier-to-access-the-disability-tax-credit.html"
+  },
+  "odsp-basic-needs-directive": {
+    "cadence": "annual-jan-jul",
+    "fetched": "2026-08-21",
+    "reviewed_sha256": null,
+    "sha256": "2a707e1c4a6180cd3b7462aaf3f212b852188efb287cfdd6b950ff0c3c082221",
+    "status": 200,
+    "url": "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/61-basic-needs"
   },
   "odsp-ddp-ontario-ca": {
     "cadence": "ad-hoc",
@@ -102,6 +126,14 @@
     "sha256": "19ef3d6a07e2977c2bc30a96425d50676bb590ad1e8efddfcae2d9f638c42521",
     "status": 200,
     "url": "https://www.ontario.ca/page/ontario-disability-support-program"
+  },
+  "odsp-shelter-directive": {
+    "cadence": "annual-jan-jul",
+    "fetched": "2026-08-21",
+    "reviewed_sha256": null,
+    "sha256": "9a384b8c204ca8aa6f9d0b88447c5b933497bc9bac5bb8dc83dbb75e39f3d905",
+    "status": 200,
+    "url": "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/62-shelter-calculation"
   },
   "odsp-working-ontario-ca": {
     "cadence": "ad-hoc",
