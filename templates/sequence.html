@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}The sequence — Throughline{% endblock %}
+{% block content %}
+<h1>The sequence</h1>
+<p class="lede">
+  Government sites are organised by the department that owns the program. This is
+  organised by what has to happen first. Below is the full canonical order across both
+  governments. For an order specific to one person, <a href="/">start here</a>.
+</p>
+
+<ol class="sequence">
+  {% for position, node, unlocks in steps %}
+  <li class="step {{ node.jurisdiction }}">
+    <div class="step-head">
+      <span class="pos">{{ position }}</span>
+      <h2><a href="/programs/{{ node.id }}/">{{ node.name }}</a></h2>
+      <span class="tag">{{ node.jurisdiction }}</span>
+      {% if node.gateway %}<span class="tag gateway">Gateway</span>{% endif %}
+    </div>
+    {% if node.requires %}
+    <p class="requires">Requires first:
+      {% for r in node.requires %}<a href="/programs/{{ r }}/">{{ corpus.nodes[r].short_name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    {% endif %}
+    {% if unlocks %}
+    <p class="opens">Opens: {% for u in unlocks %}<a href="/programs/{{ u.id }}/">{{ u.short_name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+    {% if node.third_party.get('who') and node.third_party.get('who') != 'None' %}
+    <p class="tp">Needs a third party: {{ node.third_party.get('who') }}</p>
+    {% endif %}
+    {% if node.timeline.get('note') %}<p class="timing">{{ node.timeline.get('note') }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+
+<section class="explainer">
+  <h2>Why the order is the point</h2>
+  <p>
+    A person told to apply for the Canada Disability Benefit without being told the
+    Disability Tax Credit comes first will fail, and will usually conclude they were
+    ineligible rather than out of order. Federal pages list the two as neighbours.
+    One is a hard prerequisite for the other.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+# Daily is enough. Per-source cadence lives in content/sources.yaml (build-doc.md s9);
+# this timer only decides how often the scheduler wakes up to consult it.
+[Unit]
+Description=Daily Throughline freshness check
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

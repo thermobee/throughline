@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}About — Throughline{% endblock %}
+{% block content %}
+<h1>About</h1>
+
+<h2>What this is</h2>
+<p>
+  A connecting thread across a seam neither government can cross. Canada.ca cannot publish
+  about ODSP. Ontario.ca cannot publish about the Disability Tax Credit. Neither owns the
+  other's content and neither can accept liability for its accuracy. The gap between them
+  is where people lose money they are entitled to.
+</p>
+<p class="one-line">canada.ca answers questions. This tells people which question to ask next.</p>
+
+<h2>Who it is for, right now</h2>
+<p>
+  The people who already do this work: community legal clinic staff, CVITP tax clinic
+  volunteers, hospital and community-health social workers, disability-organisation
+  caseworkers. A consumer version comes later, built on the same content, once this one
+  has been corrected by people who know the domain.
+</p>
+
+<h2>What it does not do</h2>
+<ul class="limits">
+  <li><strong>It does not determine eligibility.</strong> It surfaces likely-relevant programs and the path to applying.</li>
+  <li><strong>It does not give tax or legal advice.</strong></li>
+  <li><strong>It does not state a dollar figure without a date and a source.</strong> Where a figure has gone stale, the tool withholds it rather than quoting it.</li>
+  <li><strong>It is not the system of record.</strong> Every claim links out to the government page that is.</li>
+</ul>
+
+<h2>Scope in v1</h2>
+<p>
+  Federal programs plus the Ontario layer. One life event: disability. English only.
+  Quebec is not covered, and neither is any province other than Ontario. Non-filing is
+  out of scope: this tool cannot reach people who are outside the tax system, and that
+  is a different problem with a different fix.
+</p>
+
+<h2>How wrong content gets fixed</h2>
+<p>
+  Content lives in git, one file per program, with a source and a verification date on
+  every figure. Every page names its own source file. A correction is a pull request
+  against that file, which is the entire reason this is not a database.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  The questionnaire runs in your browser against a static file. Answers are not
+  transmitted, not stored, and not logged. There is no account and no linking to any
+  government record.
+</p>
+{% endblock %}

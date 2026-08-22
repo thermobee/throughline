@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Throughline{% endblock %}</title>
+<meta name="description" content="The order to do things in, across federal and Ontario disability programs.">
+<link rel="stylesheet" href="/throughline.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="/">Throughline</a>
+    <nav aria-label="Primary">
+      <a href="/sequence/">The sequence</a>
+      <a href="/checks/">Checks</a>
+      <a href="/sources/">Sources</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<div class="independence" role="note">
+  <div class="wrap">
+    <strong>Not a government service.</strong> Independent and unaffiliated with the
+    Government of Canada or the Government of Ontario. Every claim links to the official
+    page. Verify there before acting.
+  </div>
+</div>
+
+<main id="main" class="wrap">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>
+      Federal programs plus the Ontario layer. English only in v1. This tool does not
+      determine eligibility, does not give tax or legal advice, and is not the system of
+      record.
+    </p>
+    <p class="meta">Content built {{ build_date }}. Corrections belong in a pull request against the file named on each page.</p>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

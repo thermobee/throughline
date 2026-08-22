@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Checks — Throughline{% endblock %}
+{% block content %}
+<h1>Checks</h1>
+<p class="lede">
+  There are two separate disability determinations in Ontario. They use different tests,
+  they are run by different governments, and they do not talk to each other. A person
+  approved for one is frequently eligible for the other and does not know it. These are
+  the detections that follow from that.
+</p>
+<p class="caveat">
+  A check surfaces a question worth asking. None of them is a determination of eligibility.
+</p>
+
+{% for check in checks %}
+<article class="check sev-{{ check.severity }}">
+  <h2>{{ check.title }} <span class="tag sev">{{ check.severity }}</span></h2>
+  <p class="when">
+    Fires when:
+    {% for question_id, values in check.when.items() %}
+      <code>{{ question_id }}</code> is {{ values | join(' or ') }}{% if not loop.last %}, and {% endif %}
+    {% endfor %}
+  </p>
+  <p class="say">{{ check.say }}</p>
+  {% if check.then %}<p class="then"><strong>Then:</strong> {{ check.then }}</p>{% endif %}
+  {% if check.links %}
+  <p class="links">
+    {% for link in check.links %}<a href="/programs/{{ link }}/">{{ corpus.nodes[link].short_name }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}
+  </p>
+  {% endif %}
+</article>
+{% endfor %}
+
+<p class="provenance">Source file: <code>content/checks.yaml</code>. A check that fires wrongly is a bug worth reporting.</p>
+{% endblock %}

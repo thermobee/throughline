@@ -1,0 +1,217 @@
+# Source registry. Single authority for every URL this product cites.
+#
+# Rules (build-doc.md s7, s9, s10.2):
+#   - No quantitative claim may exist in content without a source id listed here.
+#   - `cadence` drives the freshness pipeline (build-doc.md s9). It is not decorative.
+#   - `retrieved` is the last date a human confirmed the page said what we say it says.
+#   - `tier` 1 = canada.ca (uniform structure). 2 = Ontario (heterogeneous, some PDF-only).
+#
+# cadence values: annual-jan-jul | annual-aug | continuous | ad-hoc | static
+
+sources:
+  - id: dtc-canada-ca
+    title: Disability tax credit (DTC) - Canada.ca
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: t2201-canada-ca
+    title: "Form T2201, Disability Tax Credit Certificate"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    watch_for: Form version deprecation. Pre-2023 printings are rejected as of 2026-09-08.
+
+  - id: cdb-canada-ca
+    title: Canada Disability Benefit - Canada.ca
+    url: https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html
+    publisher: Employment and Social Development Canada / Service Canada
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-19
+    http_verified: 2026-08-21
+    note: Page last updated 2026-08-19 per build-doc.md s5.1.
+
+  - id: canada-gazette-ii-cdb
+    title: "Canada Gazette, Part II - Canada Disability Benefit Regulations (amendments)"
+    url: https://gazette.gc.ca/rp-pr/publications-eng.html
+    publisher: Government of Canada
+    tier: 1
+    format: html
+    cadence: continuous
+    retrieved: 2026-07-01
+    http_verified: 2026-08-21
+    note: >-
+      Cited in build-doc.md s5.1 for the 2026-07-01 issue carrying the $150 supplement.
+      URL is the publications index, not a deep link; the pipeline watches the index.
+
+  - id: finance-release-2026-05-29
+    title: Department of Finance news release, 2026-05-29
+    url: https://www.canada.ca/en/department-finance/news.html
+    publisher: Department of Finance Canada
+    tier: 1
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-05-29
+    http_verified: 2026-08-21
+    note: >-
+      Cited in build-doc.md s5.1 for the 2026 DTC amounts. Deep link not recorded in the
+      build doc; registry points at the news index pending a verified permalink.
+      See docs/SOURCES.md "Unresolved" .
+
+  - id: rdsp-canada-ca
+    title: Registered Disability Savings Plan (RDSP) - Canada.ca
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: cdb-child-canada-ca
+    title: Child disability benefit - Canada.ca
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: cwb-canada-ca
+    title: Canada Workers Benefit - Canada.ca
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: t1adj-canada-ca
+    title: "Form T1-ADJ, T1 Adjustment Request"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-adj.html
+    publisher: Canada Revenue Agency
+    tier: 1
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: odsp-ontario-ca
+    title: Ontario Disability Support Program - ontario.ca
+    url: https://www.ontario.ca/page/ontario-disability-support-program
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: annual-jan-jul
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: odsp-eligibility-ontario-ca
+    title: ODSP eligibility for income support - ontario.ca
+    url: https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Carries the prescribed-class route (confirmed present on page 2026-08-21).
+
+  - id: odsp-ddp-ontario-ca
+    title: ODSP Disability Determination Package - ontario.ca
+    url: https://www.ontario.ca/page/ontario-disability-support-program-disability-determination-package
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: odsp-health-benefits-ontario-ca
+    title: ODSP health and disability benefits - ontario.ca
+    url: https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Carries Extended Health Benefit and Transitional Health Benefit.
+
+  - id: odsp-working-ontario-ca
+    title: Working and earning on ODSP - ontario.ca
+    url: https://www.ontario.ca/page/working-and-earning-ontario-disability-support-program
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: odsp-directives-ontario-ca
+    title: ODSP policy directives for income support - ontario.ca
+    url: https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support
+    publisher: Ministry of Children, Community and Social Services
+    tier: 2
+    format: html
+    cadence: continuous
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Directive text is the operative rule set. Changes here precede changes to the public pages.
+
+  - id: drug-coverage-ontario-ca
+    title: Get coverage for prescription drugs - ontario.ca
+    url: https://www.ontario.ca/page/get-coverage-prescription-drugs
+    publisher: Ministry of Health
+    tier: 2
+    format: html
+    cadence: annual-aug
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    note: Covers both Ontario Drug Benefit and the Trillium Drug Program.
+
+  - id: tdp-ontario-ca
+    title: Get help with high prescription drug costs (Trillium Drug Program) - ontario.ca
+    url: https://www.ontario.ca/page/get-help-high-prescription-drug-costs
+    publisher: Ministry of Health
+    tier: 2
+    format: html
+    cadence: annual-aug
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+    watch_for: Program year rollover on August 1 and the September 30 application deadline.
+
+  - id: adp-ontario-ca
+    title: Assistive Devices Program - ontario.ca
+    url: https://www.ontario.ca/page/assistive-devices-program
+    publisher: Ministry of Health
+    tier: 2
+    format: html
+    cadence: ad-hoc
+    retrieved: 2026-08-21
+    http_verified: 2026-08-21
+
+  - id: cbc-clawback-2025-06-20
+    title: "CBC news report on provincial clawback pledges against the CDB"
+    url: https://www.cbc.ca/news
+    publisher: CBC News
+    tier: 3
+    format: html
+    cadence: static
+    retrieved: 2025-06-20
+    http_verified: 2026-08-21
+    note: >-
+      Cited in build-doc.md s5.1. Secondary (journalistic) source, not government.
+      Deep link not recorded in the build doc. See docs/SOURCES.md "Unresolved".
