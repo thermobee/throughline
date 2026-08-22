@@ -1,0 +1,132 @@
+# Cross-jurisdiction checks.
+#
+# build-doc.md s4: "The single highest-value thing this tool can do is detect that
+# someone holds one and not the other." These are that, expressed as data rather than
+# code so a caseworker can correct one in a pull request without touching Python.
+#
+# severity: critical | high | info
+# A check surfaces a prompt. It never asserts eligibility (build-doc.md s7).
+
+checks:
+  - id: odsp-without-dtc
+    severity: critical
+    title: On ODSP, but no DTC
+    when:
+      q_odsp_status: [receiving]
+      q_dtc_status: [never, unsure]
+    say: >-
+      They are receiving ODSP and have not applied for the Disability Tax Credit. These are
+      two separate determinations run by two different governments, and neither one tells
+      the other what it decided. ODSP receipt does not affect DTC eligibility and does not
+      substitute for applying.
+    then: >-
+      DTC approval would also open the Canada Disability Benefit, the RDSP, the Canada
+      Workers Benefit disability supplement, and Ontario's disability amount. This is the
+      highest-value single action available to this person.
+    links: [dtc, cdb, rdsp]
+
+  - id: dtc-without-odsp
+    severity: critical
+    title: Holds the DTC, but never applied for ODSP
+    when:
+      q_dtc_status: [approved]
+      q_odsp_status: [never, unsure]
+      q_ontario: ["yes"]
+    say: >-
+      They hold the federal DTC and have never applied to ODSP. The tests are different, so
+      the DTC approval is not a decision about ODSP, but it does mean a clinician has already
+      documented a severe and prolonged impairment.
+    then: >-
+      Check the prescribed-class route first. It bypasses the disability determination
+      entirely and the medical half is what takes months.
+    links: [odsp]
+
+  - id: dtc-approved-no-retro
+    severity: high
+    title: DTC approved, prior years likely unclaimed
+    when:
+      q_dtc_status: [approved]
+    say: >-
+      A DTC approval can be applied to up to ten prior tax years, which the CRA will
+      reassess. Most people approved for the DTC claim forward only.
+    then: >-
+      Confirm which year the practitioner stated the impairment began. That single line sets
+      how far back the claim reaches.
+    links: [dtc-retroactive]
+
+  - id: cdb-clawback-fear
+    severity: high
+    title: Fear of an ODSP clawback against the CDB
+    when:
+      q_dtc_status: [approved, applied-waiting]
+      q_odsp_status: [receiving]
+    say: >-
+      Every province and territory except Alberta pledged not to reduce their own disability
+      benefits against the Canada Disability Benefit. In Ontario, receiving the CDB does not
+      cut ODSP.
+    then: >-
+      If a fear of losing ODSP income is why the CDB application has not been made, say this
+      out loud. It is the barrier more often than the paperwork is.
+    links: [cdb, odsp]
+
+  - id: odsp-pending-no-drug-coverage
+    severity: high
+    title: ODSP determination pending, drug costs uncovered
+    when:
+      q_odsp_status: [applied-waiting, denied]
+      q_drug_costs: [high, unsure]
+    say: >-
+      The ODSP medical determination can take months, and the Ontario Drug Benefit does not
+      start until the file is approved. Drug costs in the meantime are uncovered.
+    then: >-
+      The Trillium Drug Program requires no disability and no medical form. Note the
+      September 30 deadline for the previous program year.
+    links: [tdp]
+
+  - id: cdb-backpay-clock
+    severity: high
+    title: CDB back payment window is running
+    when:
+      q_dtc_status: [approved]
+      q_age_band: ["18-64"]
+    say: >-
+      CDB back payments reach up to 24 months from the date of application and never cover a
+      month before June 2025. Time already elapsed past that window is not recoverable.
+    then: Apply now even if the file is otherwise incomplete. The application date is what fixes the reach.
+    links: [cdb]
+
+  - id: nothing-filed
+    severity: critical
+    title: No filed return
+    when:
+      q_filed_return: ["no", unsure]
+    say: >-
+      Almost every downstream benefit is computed from an assessed return. Income-tested
+      programs cannot pay what they cannot compute.
+    then: File first, including outstanding prior years. A CVITP clinic will do it at no cost.
+    links: [file-tax-return]
+
+  - id: dtc-denied-plan-review
+    severity: high
+    title: DTC refused, review not yet started
+    when:
+      q_dtc_status: [denied]
+    say: >-
+      A refusal on the first application is a common outcome rather than a final one. A
+      meaningful share of successful claims are approved on second review, most notably for
+      mental health conditions and for cumulative impairments.
+    then: >-
+      Get the reason for refusal in writing, then have the practitioner address that specific
+      reason. Ask them to describe the worst days and to complete the cumulative-effects
+      section.
+    links: [dtc]
+
+  - id: senior-drug-coverage
+    severity: info
+    title: Age 65+ means drug coverage already
+    when:
+      q_age_band: ["65plus"]
+      q_ontario: ["yes"]
+    say: The Ontario Drug Benefit is automatic at 65 for every Ontarian, with no application and no disability requirement.
+    then: If they are paying out of pocket for prescriptions, that is the thing to fix today.
+    links: [odb]

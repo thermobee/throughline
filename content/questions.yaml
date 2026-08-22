@@ -1,0 +1,96 @@
+# Self-report questionnaire.
+#
+# Deliberately answerable without account linking, ID, or any personal identifier
+# (build-doc.md s12 q1). Nothing here is transmitted or stored: the sequencing runs
+# in the browser against a static graph.
+#
+# Wording rule: a question a caseworker can read aloud to a client without rephrasing.
+
+questions:
+  - id: q_ontario
+    text: Does this person live in Ontario?
+    help: v1 covers federal programs plus the Ontario layer only.
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "yes"
+
+  - id: q_age_band
+    text: How old are they?
+    options:
+      - {value: under18, label: "Under 18"}
+      - {value: "18-64", label: "18 to 64"}
+      - {value: "65plus", label: "65 or older"}
+
+  - id: q_filed_return
+    text: Have they filed a tax return for the most recent tax year?
+    help: Almost everything downstream is computed from an assessed return.
+    options:
+      - {value: "yes", label: "Yes"}
+      - {value: "no", label: "No"}
+      - {value: unsure, label: "Not sure"}
+
+  - id: q_dtc_status
+    text: What is their Disability Tax Credit status?
+    help: The DTC is the federal gateway. Approval here unlocks five other programs.
+    options:
+      - {value: approved, label: "Approved"}
+      - {value: applied-waiting, label: "Applied, waiting"}
+      - {value: denied, label: "Applied and refused"}
+      - {value: never, label: "Never applied"}
+      - {value: unsure, label: "Not sure"}
+
+  - id: q_odsp_status
+    text: What is their ODSP status?
+    options:
+      - {value: receiving, label: "Receiving income support"}
+      - {value: applied-waiting, label: "Applied, waiting"}
+      - {value: denied, label: "Applied and refused"}
+      - {value: never, label: "Never applied"}
+      - {value: unsure, label: "Not sure"}
+
+  - id: q_ow_status
+    text: Are they receiving Ontario Works?
+    options: [{value: receiving, label: "Yes"}, {value: "no", label: "No"}]
+    default: "no"
+
+  - id: q_impairment_duration
+    text: Has the impairment lasted, or is it expected to last, a year or more?
+    help: One year is ODSP's threshold. The DTC uses a different and longer-running test.
+    options:
+      - {value: year-plus, label: "A year or more"}
+      - {value: less, label: "Less than a year"}
+      - {value: unsure, label: "Not sure"}
+
+  - id: q_drug_costs
+    text: Are prescription drug costs high relative to household income?
+    help: Roughly, more than about 4% of after-tax household income.
+    options:
+      - {value: high, label: "Yes, or possibly"}
+      - {value: low, label: "No"}
+      - {value: unsure, label: "Not sure"}
+
+  - id: q_device_need
+    text: Do they need equipment or supplies for daily living?
+    help: Devices needed only for work, school, or recreation are not funded by ADP.
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "no"
+
+  - id: q_has_health_card
+    text: Do they have a valid Ontario health card?
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "yes"
+
+  - id: q_dependent_child_disability
+    text: Do they have a dependent child under 18 with a disability?
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "no"
+
+  - id: q_working_income
+    text: Do they have employment or self-employment income?
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "no"
+
+  - id: q_leaving_odsp_for_work
+    text: Is their income about to make them ineligible for ODSP income support?
+    help: Ask this before the file closes. Afterwards is a slower conversation.
+    options: [{value: "yes", label: "Yes"}, {value: "no", label: "No"}]
+    default: "no"
