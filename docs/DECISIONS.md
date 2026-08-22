@@ -454,8 +454,13 @@ than a finding about their product.
 
 **What survives:** the CDB clawback fear in Ontario. Neither of their tools names it, it is
 a barrier rather than an information gap, and Ontario's news release of 27 May 2025 is a
-primary source for the answer. Drafted as `PROSPER-CANADA-NOTE.md`. **Not sent** — that is
-the owner's action.
+primary source for the answer. Written up as `PROSPER-CANADA-NOTE.md`.
+
+### D61 — No outreach, 2026-08-22
+Nobody is being contacted. The note is held as an unsent draft so the finding is not lost;
+it is not queued, and no part of this build will send it. If that changes it is an explicit
+decision, and the note's placeholder permalink must be resolved and its claims re-checked
+before it goes anywhere.
 
 **Unverifiable from here:** the permalink for that Ontario release. `news.ontario.ca` is a
 JavaScript application returning an identical shell for every path, including invented

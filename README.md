@@ -11,8 +11,11 @@ current indexed figures. They are bilingual, funded, four years old, and used by
 
 The decision rule for that outcome was committed in advance, before the evaluation ran, and
 it says stop and contribute upstream. One finding survives — the CDB clawback fear in
-Ontario, which neither of their tools addresses — and it is drafted as a note to them in
+Ontario, which neither of their tools addresses — and it is written up in
 [`docs/PROSPER-CANADA-NOTE.md`](docs/PROSPER-CANADA-NOTE.md).
+
+**Nobody has been contacted and no outreach is planned.** That note is an unsent draft,
+kept so the finding is not lost.
 
 The code below works and the tests pass. It is kept as a record and because the freshness
 pipeline may be worth contributing separately. No new content should be authored.

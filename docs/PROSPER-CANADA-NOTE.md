@@ -1,13 +1,17 @@
 # Note to Prosper Canada — the CDB clawback fear
 
-**Status: DRAFT. Not sent.** No contact has been made with Prosper Canada, by me or by any
-part of this build. Sending is the owner's action.
+**Status: unsent draft. No outreach planned, decided 2026-08-22.**
 
-**Before sending, one thing must be filled in:** the permalink for Ontario's news release of
-27 May 2025. `news.ontario.ca` is a JavaScript-only application that returns an identical
-page shell for every path, including paths that do not exist, so a URL cannot be verified
-from a script. Open the release in a browser, copy the address, and paste it in below.
-Do not send a guessed link — the whole point of the note is that it is checkable.
+No contact has been made with Prosper Canada or anyone else, and none is intended for now.
+This file exists so the one surviving finding is not lost, not because anything is queued.
+Sending it, ever, is the owner's decision and no part of this build will initiate it.
+
+**If it is ever sent, one thing must be filled in first:** the permalink for Ontario's news
+release of 27 May 2025. `news.ontario.ca` is a JavaScript-only application that returns an
+identical page shell for every path, including paths that do not exist, so a URL cannot be
+verified from a script. Open the release in a browser, copy the address, paste it in below,
+and re-check that the release still says what this note says it says. A guessed link would
+undercut the only thing the note is for.
 
 ---
 

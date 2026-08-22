@@ -183,4 +183,5 @@ provincial supports. Ontario's news release of 27 May 2025 states the government
 exempt the CDB as income, so recipients see no reduction in provincial payments, covering
 ODSP, Ontario Works and ACSD.
 
-That is being sent to Prosper Canada as a note. See `PROSPER-CANADA-NOTE.md`.
+It is written up as a note in `PROSPER-CANADA-NOTE.md`. **No one is being contacted.**
+The note is held as a draft, unsent, with no outreach planned.
