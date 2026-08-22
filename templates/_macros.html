@@ -1,0 +1,49 @@
+{% macro verified(date, today) %}
+  {% set age = (today - date).days %}
+  <span class="verified {% if age > 400 %}stale{% elif age > 210 %}ageing{% endif %}"
+        title="Last confirmed against the source on {{ date }}">
+    verified {{ date }}
+  </span>
+{% endmacro %}
+
+{% macro claims_table(node, sources, today) %}
+  {% if node.claims %}
+  <table class="claims">
+    <caption>Every figure with its source and the date it was last confirmed.</caption>
+    <thead>
+      <tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Effective</th><th scope="col">Source</th></tr>
+    </thead>
+    <tbody>
+      {% for claim in node.claims %}
+      <tr{% if claim.is_stale(today) %} class="row-stale"{% endif %}>
+        <th scope="row">{{ claim.label }}{% if claim.note %} <span class="note">{{ claim.note }}</span>{% endif %}</th>
+        <td class="value">
+          {{ claim.display_value(today) }}
+          {{ verified(claim.verified, today) }}
+        </td>
+        <td>{{ claim.effective }}</td>
+        <td>
+          {% if claim.source in sources %}
+          <a href="{{ sources[claim.source].url }}" rel="external nofollow">{{ sources[claim.source].publisher }}</a>
+          {% else %}unsourced{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+{% endmacro %}
+
+{% macro third_party(node) %}
+  {% if node.third_party.get('who') %}
+  <section class="third-party">
+    <h2>The third-party step</h2>
+    <p class="lede">Every abandonment point in this chain is a step that needs someone else.</p>
+    <dl>
+      <dt>Who</dt><dd>{{ node.third_party.get('who') }}</dd>
+      <dt>What they produce</dt><dd>{{ node.third_party.get('produces') }}</dd>
+      <dt>What to ask for</dt><dd>{{ node.third_party.get('ask_for') }}</dd>
+    </dl>
+  </section>
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,229 @@
+/* Dense, citation-first, read-only. No framework, no runtime.
+   Deliberately unlike a government site: nothing here should be mistakable for one. */
+
+:root {
+  --ink: #17191c;
+  --ink-soft: #4a5158;
+  --ink-faint: #6f767d;
+  --page: #fbfaf8;
+  --card: #ffffff;
+  --rule: #dcd8d1;
+  --accent: #7a4b2a;          /* not red, not blue, not government */
+  --accent-soft: #f3ece5;
+  --critical: #8a2b1f;
+  --high: #8a5a12;
+  --info: #3f5560;
+  --stale: #8a2b1f;
+  --focus: #1f5f8b;
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8e6e3; --ink-soft: #b3aea7; --ink-faint: #8b857e;
+    --page: #16181a; --card: #1e2124; --rule: #33383d;
+    --accent: #d4a07a; --accent-soft: #2a2320;
+    --critical: #e08b7e; --high: #d9b168; --info: #9dbccb;
+    --stale: #e08b7e; --focus: #7fb6dd;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--card); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: 1rem; top: .5rem; }
+
+/* Masthead ---------------------------------------------------------------- */
+.masthead { border-bottom: 1px solid var(--rule); background: var(--card); }
+.masthead .wrap {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  align-items: baseline; justify-content: space-between; padding-block: .9rem;
+}
+.wordmark {
+  font-weight: 650; font-size: 1.15rem; letter-spacing: -.01em;
+  color: var(--ink); text-decoration: none;
+}
+.masthead nav { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: .92rem; }
+
+/* The independence notice is load-bearing, not decoration. A user who believes this
+   is a government site and receives bad guidance is a materially worse outcome. */
+.independence {
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--rule);
+  font-size: .88rem; color: var(--ink-soft);
+}
+.independence .wrap { padding-block: .55rem; }
+.independence strong { color: var(--ink); }
+
+main { padding-block: 2rem 3rem; }
+
+h1 { font-size: 1.9rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .6rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 .6rem; letter-spacing: -.01em; }
+h3 { font-size: 1rem; margin: 0; }
+p, li { max-width: var(--measure); }
+
+.lede { color: var(--ink-soft); font-size: 1.02rem; }
+.kicker { color: var(--ink-faint); font-size: .85rem; text-transform: lowercase; margin: 0 0 .35rem; }
+.meta, .note { color: var(--ink-faint); font-size: .82rem; display: block; }
+.caveat {
+  color: var(--ink-soft); font-size: .88rem; border-left: 3px solid var(--rule);
+  padding-left: .8rem; margin-top: 2rem;
+}
+.warn { color: var(--critical); }
+
+/* Tags -------------------------------------------------------------------- */
+.tag {
+  display: inline-block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid var(--rule); border-radius: 2px; padding: .1rem .4rem;
+  color: var(--ink-faint); vertical-align: middle;
+}
+.tag.gateway { border-color: var(--accent); color: var(--accent); }
+.tag.sev { border-color: currentColor; }
+
+/* Verification stamp ------------------------------------------------------ */
+.verified {
+  font-size: .74rem; color: var(--ink-faint); white-space: nowrap;
+  border-bottom: 1px dotted var(--rule); cursor: help;
+}
+.verified.ageing { color: var(--high); }
+.verified.stale { color: var(--stale); font-weight: 600; }
+.row-stale .value { color: var(--stale); font-style: italic; }
+
+/* Questionnaire ----------------------------------------------------------- */
+.hero { margin-bottom: 2rem; }
+.privacy-inline { font-size: .88rem; color: var(--ink-faint); }
+
+.questionnaire {
+  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 1.1rem;
+}
+.questionnaire > h2 { grid-column: 1 / -1; margin: 0; }
+.questionnaire fieldset { border: 0; margin: 0; padding: 0; border-top: 1px solid var(--rule); padding-top: .7rem; }
+.questionnaire legend { font-weight: 600; font-size: .93rem; padding: 0; }
+.questionnaire .help { font-size: .82rem; color: var(--ink-faint); margin: .2rem 0 .4rem; }
+.options { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.options label { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; }
+.options .clear span { color: var(--ink-faint); }
+.form-actions { grid-column: 1 / -1; }
+.form-actions button {
+  font: inherit; font-size: .88rem; padding: .35rem .8rem;
+  background: transparent; color: var(--ink-soft);
+  border: 1px solid var(--rule); border-radius: 3px; cursor: pointer;
+}
+
+.plan { margin-top: 2.5rem; }
+.plan .empty { color: var(--ink-faint); }
+
+/* Sequence ---------------------------------------------------------------- */
+ol.sequence { list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: none; }
+.step {
+  background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--rule);
+  border-radius: 3px; padding: .85rem 1rem; margin-bottom: .6rem; max-width: none;
+}
+.step.federal { border-left-color: var(--accent); }
+.step.ontario { border-left-color: var(--info); }
+.step.blocked { opacity: .78; border-left-style: dashed; }
+.step.done { opacity: .6; }
+.step.done .step-head h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.step p.done { color: var(--ink-faint); }
+.step-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.step-head h2, .step-head h3 { font-size: 1.02rem; margin: 0; }
+.pos {
+  font-variant-numeric: tabular-nums; font-weight: 650; color: var(--ink-faint);
+  min-width: 1.4rem;
+}
+.step p { margin: .35rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+.step .requires { color: var(--critical); }
+.step .opens { color: var(--ink-soft); }
+.step .timing, .step .tp { color: var(--ink-faint); }
+
+/* Program page ------------------------------------------------------------ */
+.crumbs { font-size: .85rem; color: var(--ink-faint); margin-bottom: .8rem; }
+.program-head { margin-bottom: 1.2rem; }
+.verified-line { margin: 0; }
+
+.blockers, .unlocks {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 3px;
+  padding: .8rem 1rem; margin: 1rem 0;
+}
+.blockers { border-left: 3px solid var(--critical); }
+.unlocks { border-left: 3px solid var(--accent); }
+.blockers h2, .unlocks h2 { margin: 0 0 .4rem; font-size: .95rem; }
+.blockers ol, .unlocks ul { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+
+.prose h2 { border-bottom: 1px solid var(--rule); padding-bottom: .3rem; }
+.prose blockquote {
+  margin: .8rem 0; padding: .5rem 0 .5rem 1rem;
+  border-left: 3px solid var(--accent); color: var(--ink);
+  font-style: normal;
+}
+.prose code { background: var(--accent-soft); padding: .05rem .3rem; border-radius: 2px; font-size: .88em; }
+
+.third-party { background: var(--card); border: 1px solid var(--rule); border-radius: 3px; padding: 1rem; margin: 1.5rem 0; }
+.third-party dl { margin: .6rem 0 0; display: grid; grid-template-columns: minmax(8rem, auto) 1fr; gap: .4rem .9rem; }
+.third-party dt { font-weight: 600; font-size: .88rem; color: var(--ink-faint); }
+.third-party dd { margin: 0; font-size: .93rem; }
+
+.apply .timing { color: var(--ink-soft); }
+.sources ul { padding-left: 1.1rem; font-size: .93rem; }
+.provenance { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid var(--rule); font-size: .84rem; color: var(--ink-faint); }
+.provenance code { font-size: .95em; }
+
+/* Tables ------------------------------------------------------------------ */
+table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 1rem 0; }
+.claims, .registry { display: block; overflow-x: auto; white-space: normal; }
+caption { text-align: left; color: var(--ink-faint); font-size: .84rem; padding-bottom: .4rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); }
+tbody th { font-weight: 600; }
+td.value { font-variant-numeric: tabular-nums; }
+
+/* Checks ------------------------------------------------------------------ */
+.check {
+  background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--rule);
+  border-radius: 3px; padding: .9rem 1rem; margin-bottom: .8rem;
+}
+.check h2, .check h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.check.sev-critical { border-left-color: var(--critical); }
+.check.sev-critical .tag.sev { color: var(--critical); }
+.check.sev-high { border-left-color: var(--high); }
+.check.sev-high .tag.sev { color: var(--high); }
+.check.sev-info { border-left-color: var(--info); }
+.check.sev-info .tag.sev { color: var(--info); }
+.check .when { font-size: .82rem; color: var(--ink-faint); }
+.check p { font-size: .93rem; }
+
+.limits li { margin-bottom: .4rem; }
+.one-line { font-size: 1.05rem; border-left: 3px solid var(--accent); padding-left: .9rem; }
+
+/* Footer ------------------------------------------------------------------ */
+.footer { border-top: 1px solid var(--rule); background: var(--card); margin-top: 3rem; padding-block: 1.5rem; }
+.footer p { font-size: .85rem; color: var(--ink-faint); }
+
+/* Print: caseworkers print these and take them to appointments. -------------- */
+@media print {
+  .masthead nav, .questionnaire, .skip, .form-actions { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .step, .check, .third-party, .blockers, .unlocks { break-inside: avoid; border: 1px solid #999; }
+  a { color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
+  .independence { border: 1px solid #000; }
+}

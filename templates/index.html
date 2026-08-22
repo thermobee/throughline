@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Throughline — the order to do things in{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>The order to do things in</h1>
+  <p class="lede">
+    Federal and Ontario disability programs, arranged by what has to happen first rather
+    than by which department owns them. Answer what you know. Skip what you do not.
+  </p>
+  <p class="privacy-inline">
+    Answers stay in this browser. Nothing is sent anywhere, nothing is stored, and there
+    is no account.
+  </p>
+</section>
+
+<form id="questionnaire" class="questionnaire">
+  <h2>What is true for this person?</h2>
+  {% for q in questions %}
+  <fieldset data-question="{{ q.id }}">
+    <legend>{{ q.text }}</legend>
+    {% if q.help %}<p class="help">{{ q.help }}</p>{% endif %}
+    <div class="options">
+      {% for opt in q.options %}
+      <label>
+        <input type="radio" name="{{ q.id }}" value="{{ opt.value }}"{% if q.default == opt.value %} checked{% endif %}>
+        <span>{{ opt.label }}</span>
+      </label>
+      {% endfor %}
+      <label class="clear">
+        <input type="radio" name="{{ q.id }}" value="" {% if not q.default %}checked{% endif %}>
+        <span>Not answered</span>
+      </label>
+    </div>
+  </fieldset>
+  {% endfor %}
+  <div class="form-actions">
+    <button type="reset">Clear all</button>
+  </div>
+</form>
+
+<section id="plan" class="plan" aria-live="polite">
+  <noscript>
+    <p class="warn">
+      The personalised plan needs JavaScript. The full canonical order is available
+      without it: <a href="/sequence/">the sequence</a>.
+    </p>
+  </noscript>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/plan.js" defer></script>
+{% endblock %}

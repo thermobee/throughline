@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ script.name }} — Throughline{% endblock %}
+{% block content %}
+<article class="script">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    {% if program %}<a href="/programs/{{ program.id }}/">{{ program.short_name }}</a> &rsaquo; {% endif %}Script
+  </nav>
+  <h1>{{ script.name }}</h1>
+  <p class="kicker">For: {{ script.third_party }}</p>
+  <p class="lede printable">Built to be printed and taken to the appointment.</p>
+  <div class="prose">{{ script.body | markdown | safe }}</div>
+  <section class="sources">
+    <h2>Official pages</h2>
+    <ul>
+      {% for s in script_sources %}<li><a href="{{ s.url }}" rel="external nofollow">{{ s.title }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</article>
+{% endblock %}

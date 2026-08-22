@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}Sources — Throughline{% endblock %}
+{% block content %}
+<h1>Sources</h1>
+<p class="lede">
+  Every page this tool reads, when it was last confirmed, and how often the freshness
+  pipeline re-checks it. Authority, currency and completeness belong to the publishers
+  below. This tool concedes all three.
+</p>
+
+<table class="registry">
+  <caption>Source registry, from <code>content/sources.yaml</code></caption>
+  <thead>
+    <tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Tier</th><th scope="col">Re-checked</th><th scope="col">Retrieved</th></tr>
+  </thead>
+  <tbody>
+    {% for s in registry %}
+    <tr>
+      <th scope="row"><a href="{{ s.url }}" rel="external nofollow">{{ s.title }}</a>
+        {% if s.watch_for %}<span class="note">Watch: {{ s.watch_for }}</span>{% endif %}
+        {% if s.note %}<span class="note">{{ s.note }}</span>{% endif %}
+      </th>
+      <td>{{ s.publisher }}</td>
+      <td>{{ s.tier }}</td>
+      <td>{{ s.cadence }}</td>
+      <td>{{ s.retrieved }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Every figure in this tool</h2>
+<p class="lede">Oldest verification first, because that is the end that breaks.</p>
+<table class="registry">
+  <thead>
+    <tr><th scope="col">Program</th><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Verified</th></tr>
+  </thead>
+  <tbody>
+    {% for node, claim in claims %}
+    <tr{% if claim.is_stale(today) %} class="row-stale"{% endif %}>
+      <th scope="row"><a href="/programs/{{ node.id }}/">{{ node.short_name }}</a></th>
+      <td>{{ claim.label }}</td>
+      <td class="value">{{ claim.display_value(today) }}</td>
+      <td>{{ m.verified(claim.verified, today) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

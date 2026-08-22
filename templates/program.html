@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block title %}{{ node.name }} — Throughline{% endblock %}
+{% block content %}
+<article class="program">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/sequence/">The sequence</a> &rsaquo; {{ node.short_name }}</nav>
+
+  <header class="program-head">
+    <p class="kicker">
+      {{ node.jurisdiction | capitalize }} &middot; {{ node.authority }}
+      {% if node.gateway %}<span class="tag gateway">Gateway</span>{% endif %}
+      {% if node.type != 'program' %}<span class="tag">{{ node.type }}</span>{% endif %}
+    </p>
+    <h1>{{ node.name }}</h1>
+    <p class="verified-line">{{ m.verified(node.last_verified, today) }}</p>
+  </header>
+
+  {% if blockers %}
+  <aside class="blockers" role="note">
+    <h2>Do this first</h2>
+    <ol>
+      {% for b in blockers %}
+      <li><a href="/programs/{{ b.id }}/">{{ b.name }}</a> — a hard prerequisite, not a suggestion.</li>
+      {% endfor %}
+    </ol>
+  </aside>
+  {% endif %}
+
+  {% if unlocks %}
+  <aside class="unlocks" role="note">
+    <h2>What this opens</h2>
+    <ul>
+      {% for u in unlocks %}<li><a href="/programs/{{ u.id }}/">{{ u.name }}</a></li>{% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
+  <div class="prose">{{ node.body | markdown | safe }}</div>
+
+  {{ m.claims_table(node, sources, today) }}
+
+  {% if node.apply.get('route') %}
+  <section class="apply">
+    <h2>How to apply</h2>
+    <p>{{ node.apply.get('route') }}</p>
+    {% if node.apply.get('form') %}<p><strong>Form:</strong> {{ node.apply.get('form') }}</p>{% endif %}
+    {% if node.apply.get('not_via') %}<p class="warn"><strong>Not via:</strong> {{ node.apply.get('not_via') }}</p>{% endif %}
+    {% if node.timeline.get('note') %}<p class="timing"><strong>Timing:</strong> {{ node.timeline.get('note') }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {{ m.third_party(node) }}
+
+  {% if scripts %}
+  <section class="scripts">
+    <h2>What to say</h2>
+    <ul>
+      {% for s in scripts %}<li><a href="/scripts/{{ s.id }}/">{{ s.name }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="sources">
+    <h2>Official pages</h2>
+    <p class="lede">This tool is not the system of record. These are.</p>
+    <ul>
+      {% for s in node_sources %}
+      <li>
+        <a href="{{ s.url }}" rel="external nofollow">{{ s.title }}</a>
+        <span class="meta">{{ s.publisher }} &middot; retrieved {{ s.retrieved }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <footer class="provenance">
+    <p>Source file: <code>content/programs/{{ node.path.name }}</code>. Wrong? Open a pull request against that file.</p>
+  </footer>
+</article>
+{% endblock %}
