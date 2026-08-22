@@ -12,6 +12,10 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from freshness.model import WITHHELD_STALE, WITHHELD_UNSUPPORTED, StalenessPolicy
+
+# Two indexation cycles plus slack, for figures with no known adjustment date.
+_POLICY = StalenessPolicy(stale_after_days=400)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTENT_DIR = REPO_ROOT / "content"
@@ -70,26 +74,18 @@ class Claim:
         return (today - self.verified).days
 
     def is_stale(self, today: dt.date) -> bool:
-        """Staleness is a question about the adjustment calendar, not about age.
-
-        Indexed figures do not decay gradually; they change on known dates. ODSP rates
-        move every July 1, DTC amounts every January, the TDP program year every
-        August 1. A figure is stale the day after its adjustment date passes without
-        re-verification, however recently it was last checked.
-
-        Age-based decay is the fallback for `volatile: ad-hoc`, where no adjustment
-        date exists to key on.
-        """
-        if self.volatile == "annual" and self.next_adjustment:
-            return today > self.next_adjustment
-        return self.age_days(today) > self.STALE_AFTER_DAYS
+        """Delegated to the shared policy in `freshness`. See its docstring for why
+        adjustment dates beat age for indexed figures."""
+        return _POLICY.is_stale(
+            volatile=self.volatile, verified=self.verified, today=today,
+            next_adjustment=self.next_adjustment,
+        )
 
     def stale_reason(self, today: dt.date) -> str | None:
-        if not self.is_stale(today):
-            return None
-        if self.volatile == "annual" and self.next_adjustment:
-            return f"adjustment date {self.next_adjustment} passed without re-verification"
-        return f"unverified for {self.age_days(today)} days"
+        return _POLICY.reason(
+            volatile=self.volatile, verified=self.verified, today=today,
+            next_adjustment=self.next_adjustment,
+        )
 
     def display_value(self, today: dt.date) -> str:
         """build-doc.md s9: a stale figure is worse than no figure.
@@ -98,9 +94,9 @@ class Claim:
         asserted to the reader as current.
         """
         if self.support != "confirmed":
-            return "Withheld: the cited source has not been confirmed to carry this figure"
+            return WITHHELD_UNSUPPORTED
         if self.is_stale(today) and not self.force_display:
-            return "Withheld: not verified recently enough to quote"
+            return WITHHELD_STALE
         return self.value
 
 

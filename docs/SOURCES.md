@@ -136,7 +136,18 @@ Recorded rather than papered over.
    page that does not carry them. Both are corrected. The lesson is that an adjustment date
    taken from the calendar rather than from the source is a guess.
 
-6. **Prosper Canada's Benefits Wayfinder and Disability Benefits Compass** were read during
+6. **The federal CDB amount page contradicts itself, and no annual figure is safe to
+   quote.** As of 2026-08-22 it states the current monthly maximum of $204.20 for July 2026
+   to June 2027, while its calculation formula and all worked examples still subtract from
+   the superseded annual base of $2,400 (the July 2025 to June 2026 figure). Three candidate
+   annual figures are therefore in circulation and none is citable: $2,400 (stated, but
+   superseded), $2,450.40 (the current monthly times twelve, stated nowhere), and $2,450.00
+   (carried by the Benefits Wayfinder, matching neither).
+   **Action taken:** the monthly maximum is asserted; no annual figure is. This is the
+   `claim-vs-source` discipline working as intended — a figure that cannot be pointed at
+   does not get published.
+
+7. **Prosper Canada's Benefits Wayfinder and Disability Benefits Compass** were read during
    the D1 evaluation and are cited in `COMPASS-EVALUATION.md`. They are not in the registry
    because nothing in the content depends on them. If Throughline continues, they become
    competitive context rather than sources.

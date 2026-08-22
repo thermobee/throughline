@@ -104,7 +104,7 @@ class TestContent(unittest.TestCase):
     def test_prose_never_asserts_an_unclaimed_figure(self):
         """A figure in prose is invisible to the freshness pipeline and cannot be
         withheld when it goes stale. build-doc.md s7, s9."""
-        from throughline.pipeline.extract import figures
+        from freshness.extract import figures
 
         for node in self.corpus.nodes.values():
             claimed = {f for claim in node.claims for f in figures(claim.value)}

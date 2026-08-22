@@ -1,7 +1,7 @@
 [project]
 name = "throughline"
 version = "0.1.0"
-description = "An ordered path through federal and Ontario disability programs."
+description = "Archived. Content graph and freshness pipeline for federal and Ontario disability programs."
 requires-python = ">=3.11"
 # Deliberately short. build-doc.md s10 puts the difficulty in content accuracy, not
 # engineering, and every dependency is attack surface on a tool serving people in a
@@ -21,3 +21,5 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+# Both: `freshness` is the reusable half and depends on nothing here.
+include = ["throughline*", "freshness*"]

@@ -1,7 +1,7 @@
 {
   "adp-ontario-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "0ff9c20cb40a017cb00ea877da217a83095f4ad1e04e5f5ec14c84d0ea7c5c3c",
     "status": 200,
@@ -17,7 +17,7 @@
   },
   "cdb-amount-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "787a577de8d0cfc7ce87709816b1908b5c6387156b2c6ce6f4a4e389efff5fc9",
     "status": 200,
@@ -25,7 +25,7 @@
   },
   "cdb-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "4e70ce81ccfe5db62bb5b89ed0d5de582a758ce87f4f1af83c2c36d3784f627c",
     "status": 200,
@@ -33,7 +33,7 @@
   },
   "cdb-child-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "397d3d7c05f504ac73e1c44a4679ebd7182e3798f4a84093a4d3b05c1352212a",
     "status": 200,
@@ -41,7 +41,7 @@
   },
   "cwb-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "b241a700e1b1eca280b267c27f025ee59f8c85b90681d4a1e3c89d404c887eb0",
     "status": 200,
@@ -49,7 +49,7 @@
   },
   "drug-coverage-ontario-ca": {
     "cadence": "annual-aug",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "81104df29149d6617504e5d4892e9b1014beb23af76fa0785e4c8d30fceb78af",
     "status": 200,
@@ -57,7 +57,7 @@
   },
   "dtc-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "c7bccd6659820faa3964b172203a29d88ea8d36a37a255d417432fc54fd282f5",
     "status": 200,
@@ -65,7 +65,7 @@
   },
   "esdc-cdb-programme": {
     "cadence": "continuous",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "3d50ab2835ed162a66e90cd0a7ff680ffc117dc5cafc2ee762945fe56f8f66a3",
     "status": 200,
@@ -73,7 +73,7 @@
   },
   "finance-release-2026-05-29": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "ae25c3b6d1ff197e08e41b1986ef119df92ac72aacff3a45b038e6dde3d24d92",
     "status": 200,
@@ -81,7 +81,7 @@
   },
   "odsp-basic-needs-directive": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "2a707e1c4a6180cd3b7462aaf3f212b852188efb287cfdd6b950ff0c3c082221",
     "status": 200,
@@ -89,7 +89,7 @@
   },
   "odsp-ddp-ontario-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "127b9f5accd5f83c719442a39de9d5d5dcce59d29ab32e1214db3d9f6c88ce78",
     "status": 200,
@@ -97,7 +97,7 @@
   },
   "odsp-directives-ontario-ca": {
     "cadence": "continuous",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "13d81ac3695fcfec8c647530c74fb4e6446028d3c0e50521ab02e2a4c5cd4d41",
     "status": 200,
@@ -105,7 +105,7 @@
   },
   "odsp-eligibility-ontario-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "fe6cd94a9cbbd721210bbec359aeeecb9c265b6cc9f85eae35b0cfb9891e013e",
     "status": 200,
@@ -113,7 +113,7 @@
   },
   "odsp-health-benefits-ontario-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "a39ae3c97dcae42b771b4323c7991054e5bd50c0d4835feacdeb2e6caab5e7dc",
     "status": 200,
@@ -121,7 +121,7 @@
   },
   "odsp-ontario-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "19ef3d6a07e2977c2bc30a96425d50676bb590ad1e8efddfcae2d9f638c42521",
     "status": 200,
@@ -129,7 +129,7 @@
   },
   "odsp-shelter-directive": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "9a384b8c204ca8aa6f9d0b88447c5b933497bc9bac5bb8dc83dbb75e39f3d905",
     "status": 200,
@@ -137,7 +137,7 @@
   },
   "odsp-working-ontario-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "1cfa10429e55c9194479391575e1a5da7eb57d6daf4b2298f0b07adf01f57e12",
     "status": 200,
@@ -145,7 +145,7 @@
   },
   "rdsp-canada-ca": {
     "cadence": "annual-jan-jul",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "925c3cad51f1913b2932ad52fc50fbe6572c54de891ad0972d08a5a70494c89c",
     "status": 200,
@@ -153,7 +153,7 @@
   },
   "t1adj-canada-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "cbc5cd3a274170344e84e94360c1b522c6c2b931e178214abf1d3870ec41d26a",
     "status": 200,
@@ -161,7 +161,7 @@
   },
   "t2201-canada-ca": {
     "cadence": "ad-hoc",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "9a946a6c98b87db2ee06cb476cae1a2b54b24eb82dcf8642d83571e8742e8e4a",
     "status": 200,
@@ -169,7 +169,7 @@
   },
   "tdp-ontario-ca": {
     "cadence": "annual-aug",
-    "fetched": "2026-08-21",
+    "fetched": "2026-08-22",
     "reviewed_sha256": null,
     "sha256": "9426b16511c3510018aecdc3f959e54c42bcf5de724a2661a28bc2b928b79c96",
     "status": 200,

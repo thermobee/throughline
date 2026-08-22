@@ -33,7 +33,12 @@ claims:
     next_adjustment: "2027-07-01"
     source: cdb-amount-canada-ca
     verified: "2026-08-21"
-    note: "Indexed. The launch figure of $200/month applied to July 2025 - June 2026 and is superseded."
+    note: >-
+      Indexed. The launch figure of $200/month applied to July 2025 - June 2026 and is
+      superseded. Re-verified against the federal source 2026-08-22.
+      The cited page is internally inconsistent: it states this monthly maximum, but its
+      benefit-calculation formula and every worked example still use the superseded
+      annual base of $2,400. No annual figure is asserted here for that reason.
   - id: cdb-age-range
     label: Age range
     value: "18 to 64"

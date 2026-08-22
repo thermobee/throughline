@@ -1,6 +1,6 @@
-"""The freshness pipeline.
+"""Project-specific wiring for the freshness pipeline.
 
-build-doc.md s10.3: fetch, diff against last-known state, flag changed pages for human
-review, and never auto-publish. That last constraint is the whole design. This package
-is allowed to notice things. It is not allowed to change content.
+The mechanism lives in `freshness`, which knows nothing about benefits. This package
+supplies the three things that are specific to this repository: where snapshots and the
+manifest live, how a Corpus exposes its claims and sources, and what to call the report.
 """
