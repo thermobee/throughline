@@ -1,0 +1,41 @@
+# Freshness pipeline. Runs in the homelab (build-doc.md s10.5), never on the public host.
+#
+# It has no write access to content/ and no deploy credentials by design: it is allowed
+# to notice that a government page changed and to say so. Changing what this tool
+# asserts is a human commit, every time.
+[Unit]
+Description=Throughline content freshness check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/throughline
+Environment=PYTHONPATH=/srv/throughline/src
+ExecStart=/usr/bin/python3 -m throughline fresh --out /srv/throughline/pipeline/state/report.txt
+
+# Least privilege: this process fetches public web pages and writes one state directory.
+User=throughline
+Group=throughline
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+ReadWritePaths=/srv/throughline/pipeline/state
+# SuccessExitStatus 1: a non-zero exit means a page changed and a human owes the repo
+# a look. It is not a service failure.
+SuccessExitStatus=0 1
+
+[Install]
+WantedBy=multi-user.target
