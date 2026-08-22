@@ -5,3 +5,4 @@ dist/
 site/
 pipeline/state/snapshots/
 .DS_Store
+pipeline/state/review/

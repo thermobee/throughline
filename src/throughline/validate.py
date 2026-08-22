@@ -7,7 +7,9 @@ belong here.
 from __future__ import annotations
 
 import datetime as dt
+import re
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from .content import Corpus
 from .graph import CycleError, topological_order
@@ -44,6 +46,7 @@ def validate(corpus: Corpus, today: dt.date | None = None) -> list[Finding]:
     findings += _no_orphan_sources(corpus)
     findings += _every_node_links_out(corpus)
     findings += _prose_figures_are_claims(corpus, today)
+    findings += _sources_are_permalinks(corpus)
     return findings
 
 
@@ -75,16 +78,36 @@ def _claims_are_sourced_and_dated(corpus: Corpus, today: dt.date) -> list[Findin
             out.append(Finding("error", "claim-sourced", where, f"unknown source {claim.source!r}"))
         if claim.verified > today:
             out.append(Finding("error", "claim-dated", where, "verified date is in the future"))
-        age = claim.age_days(today)
-        if age > STALE_AFTER_DAYS:
+        # build-doc.md s9 tuned to change cadence: an indexed figure with no known
+        # adjustment date is one the freshness pipeline cannot do its job for.
+        if claim.volatile == "annual" and not claim.next_adjustment:
+            out.append(
+                Finding("error", "claim-adjustment", where, "volatile: annual with no next_adjustment")
+            )
+        if claim.next_adjustment and claim.next_adjustment <= claim.verified:
+            out.append(
+                Finding(
+                    "error", "claim-adjustment", where,
+                    f"next_adjustment {claim.next_adjustment} is not after verified {claim.verified}",
+                )
+            )
+
+        if claim.support != "confirmed":
+            level = "error" if claim.force_display else "warning"
+            out.append(
+                Finding(level, "claim-support", where,
+                        f"support: {claim.support}; the cited source is not confirmed to carry this value")
+            )
+
+        if claim.is_stale(today):
             # Not an error: the renderer withholds the value rather than asserting it.
             # It becomes an error only if the content insists on displaying it anyway.
             level = "error" if claim.force_display else "warning"
             out.append(
-                Finding(level, "claim-fresh", where, f"unverified for {age} days; value withheld from the site")
+                Finding(level, "claim-fresh", where, f"{claim.stale_reason(today)}; value withheld from the site")
             )
-        elif age > WARN_AFTER_DAYS:
-            out.append(Finding("warning", "claim-fresh", where, f"unverified for {age} days"))
+        elif claim.age_days(today) > WARN_AFTER_DAYS and not claim.next_adjustment:
+            out.append(Finding("warning", "claim-fresh", where, f"unverified for {claim.age_days(today)} days"))
         if claim.value.strip().startswith("$") and claim.kind not in {"amount", "deadline"}:
             out.append(Finding("warning", "claim-kind", where, "dollar value not marked as an amount"))
     return out
@@ -117,7 +140,7 @@ def _surface_questions_exist(corpus: Corpus) -> list[Finding]:
     known = {q.id: {o["value"] for o in q.options} for q in corpus.questions}
     out = []
     for node in corpus.nodes.values():
-        for clause in node.surface_when:
+        for clause in list(node.surface_when) + list(node.satisfied_when):
             for question_id, values in clause.items():
                 if question_id not in known:
                     out.append(
@@ -222,4 +245,36 @@ def _prose_figures_are_claims(corpus: Corpus, today: dt.date) -> list[Finding]:
                         f"{figure} in prose restates a stale claim the site withholds",
                     )
                 )
+    return out
+
+
+# Path shapes that mean "go hunting from here": news indexes, publication listings,
+# search results, category browses, bare domain roots.
+_LANDING_PATTERNS = [
+    re.compile(r"^/?$"),
+    re.compile(r"/(news|publications?|releases?|index|search|results|category|categories|browse|all|archive)(-eng|-fra)?(\.html?)?/?$", re.I),
+    re.compile(r"[?&](s|q|query|search)=", re.I),
+]
+
+
+def _sources_are_permalinks(corpus: Corpus) -> list[Finding]:
+    """A citation that requires the reader to go hunting is not a citation.
+
+    Every source must resolve to the page carrying the fact, not to the index that
+    page is listed on. Registry entries may set `permalink_exempt: true` with a note
+    when a publisher genuinely offers no deep link.
+    """
+    out = []
+    for source in corpus.sources.values():
+        if source.permalink_exempt:
+            continue
+        parsed = urlsplit(source.url)
+        target = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+        for pattern in _LANDING_PATTERNS:
+            if pattern.search(target):
+                out.append(
+                    Finding("error", "source-permalink", source.id,
+                            f"{source.url} looks like an index or listing page, not the page carrying the fact")
+                )
+                break
     return out

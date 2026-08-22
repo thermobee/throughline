@@ -15,7 +15,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from ..content import REPO_ROOT, Source
-from .extract import figures, to_text
+from .extract import PdfExtractionUnavailable, figures, pdf_to_text, to_text
 
 STATE_DIR = REPO_ROOT / "pipeline" / "state"
 SNAPSHOT_DIR = STATE_DIR / "snapshots"
@@ -45,6 +45,7 @@ class FetchResult:
     figures_added: list[str]
     figures_removed: list[str]
     error: str | None = None
+    manual: bool = False
 
 
 def due(source: Source, today: dt.date, manifest: dict) -> bool:
@@ -69,17 +70,33 @@ def save_manifest(manifest: dict) -> None:
 
 
 def fetch_one(source: Source, today: dt.date, manifest: dict) -> FetchResult:
+    if source.fetch == "manual":
+        # The publisher blocks automated clients. We identify ourselves honestly and
+        # take no for an answer rather than presenting a browser user-agent to get
+        # around it. These sources are re-verified by a person.
+        return FetchResult(
+            source.id, source.url, False, None, None, False, [], [],
+            "publisher blocks automated fetching; re-verify by hand", manual=True,
+        )
+
     request = urllib.request.Request(source.url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             status = response.status
-            raw = response.read().decode("utf-8", errors="replace")
+            body = response.read()
     except urllib.error.HTTPError as exc:
         return FetchResult(source.id, source.url, False, exc.code, None, False, [], [], f"HTTP {exc.code}")
     except Exception as exc:  # network, DNS, TLS, timeout
         return FetchResult(source.id, source.url, False, None, None, False, [], [], str(exc))
 
-    text = to_text(raw)
+    try:
+        if source.format == "pdf":
+            text = pdf_to_text(body)
+        else:
+            text = to_text(body.decode("utf-8", errors="replace"))
+    except PdfExtractionUnavailable as exc:
+        return FetchResult(source.id, source.url, False, status, None, False, [], [], str(exc))
+
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)

@@ -25,14 +25,15 @@ surface_when:
     q_age_band: ["18-64"]
 claims:
   - id: cdb-max-monthly
-    label: Maximum monthly amount at launch
-    value: "$200/month"
+    label: Maximum monthly amount, July 2026 to June 2027
+    value: "$204.20/month"
     kind: amount
-    effective: "2025-07-01"
+    effective: "2026-07-01"
     volatile: annual
-    source: cdb-canada-ca
-    verified: "2026-08-19"
-    note: "Indexed."
+    next_adjustment: "2027-07-01"
+    source: cdb-amount-canada-ca
+    verified: "2026-08-21"
+    note: "Indexed. The launch figure of $200/month applied to July 2025 - June 2026 and is superseded."
   - id: cdb-age-range
     label: Age range
     value: "18 to 64"
@@ -45,18 +46,20 @@ claims:
     label: Income threshold, single person
     value: "$23,000 adjusted family net income"
     kind: amount
-    effective: "2025-07-01"
+    effective: "2026-07-01"
     volatile: annual
-    source: cdb-canada-ca
-    verified: "2026-08-19"
+    next_adjustment: "2027-07-01"
+    source: cdb-amount-canada-ca
+    verified: "2026-08-21"
   - id: cdb-threshold-couple
     label: Income threshold, couple
     value: "$32,500 adjusted family net income"
     kind: amount
-    effective: "2025-07-01"
+    effective: "2026-07-01"
     volatile: annual
-    source: cdb-canada-ca
-    verified: "2026-08-19"
+    next_adjustment: "2027-07-01"
+    source: cdb-amount-canada-ca
+    verified: "2026-08-21"
   - id: cdb-backpay-window
     label: Back payment window
     value: "Up to 24 months from application, and never for a month before June 2025"
@@ -71,10 +74,10 @@ claims:
     kind: amount
     effective: "2026-09-01"
     volatile: ad-hoc
-    source: canada-gazette-ii-cdb
+    source: esdc-cdb-programme
     verified: "2026-08-21"
     note: "Paid automatically to CDB recipients. No separate application."
-sources: [cdb-canada-ca, canada-gazette-ii-cdb, cbc-clawback-2025-06-20]
+sources: [cdb-canada-ca, cdb-amount-canada-ca, esdc-cdb-programme, cbc-ontario-no-clawback-2025-05-28, cbc-cdb-applications-2025]
 ---
 
 ## What it is
@@ -97,9 +100,14 @@ not this.
 
 Many Ontarians do not apply because they expect ODSP to claw the money back.
 
-**In Ontario it will not.** Every province and territory except Alberta pledged not to
-reduce their own disability benefits against the CDB. If a fear of losing ODSP income is
-the reason this application has not been made, that reason does not hold here.
+**In Ontario it will not.** Ontario announced it will exempt the Canada Disability Benefit
+as income, so recipients do not have it deducted from ODSP. If a fear of losing ODSP
+income is the reason this application has not been made, that reason does not hold here.
+
+Note the scope of that statement. It is about Ontario, and Ontario is what this tool
+covers. Other provinces and territories have taken different positions, and at least one
+has declared a clawback, so a national summary is not safe to carry here and is not
+needed.
 
 ## Timing is money
 

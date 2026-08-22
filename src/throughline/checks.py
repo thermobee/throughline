@@ -50,7 +50,10 @@ def surfaced_nodes(corpus: Corpus, answers: dict[str, str]) -> list[Node]:
 
 
 def _excluded(corpus: Corpus, node: Node, answers: dict[str, str]) -> bool:
-    for blocker in node.excluded_by:
-        if blocker == "odsp" and answers.get("q_odsp_status") == "receiving":
+    """Excluded when a programme that supersedes this one is already in hand. Reuses
+    the same `satisfied_when` clauses, so there is one definition of "already has it"."""
+    for blocker_id in node.excluded_by:
+        blocker = corpus.nodes.get(blocker_id)
+        if blocker and any(clause_matches(clause, answers) for clause in blocker.satisfied_when):
             return True
     return False

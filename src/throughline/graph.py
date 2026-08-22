@@ -125,16 +125,15 @@ def build_sequence(corpus: Corpus, node_ids: list[str], answers: dict[str, str])
 def _satisfied(corpus: Corpus, dep_id: str, answers: dict[str, str]) -> bool:
     """Is a prerequisite already done, according to what the person told us?
 
-    Self-report only. There is no account linking and no verification, which is the
-    deliberate answer to build-doc.md s12 q1.
+    Reads `satisfied_when` off the node. Self-report only: there is no account linking
+    and no verification, which is the deliberate answer to build-doc.md s12 q1.
     """
-    if dep_id == "dtc":
-        return answers.get("q_dtc_status") == "approved"
-    if dep_id == "file-tax-return":
-        return answers.get("q_filed_return") == "yes"
-    if dep_id == "odsp":
-        return answers.get("q_odsp_status") == "receiving"
-    return False
+    from .checks import clause_matches
+
+    node = corpus.nodes.get(dep_id)
+    if node is None:
+        return False
+    return any(clause_matches(clause, answers) for clause in node.satisfied_when)
 
 
 def _reason(corpus: Corpus, node: Node, blocked_by: list[str], done: bool = False) -> str:

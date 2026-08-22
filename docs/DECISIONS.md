@@ -80,7 +80,11 @@ verified date. Figures are never written into prose where they cannot be validat
 re-checked. A test greps the Python package for dollar signs and fails the build if one
 appears in code.
 
-### D12 — Stale figures are withheld, not shown *(Gap, s9)*
+### D12 — Stale figures are withheld, not shown *(Gap, s9)* — **partly superseded by D44**
+The withholding behaviour stands. The 400-day predicate was replaced with
+adjustment-date staleness for indexed figures. See D44.
+
+### D12 (original text)
 The doc says "a stale figure here is worse than no figure" but does not say what to do
 with one. Chosen behaviour: past 400 days unverified, the site prints
 "Withheld: not verified recently enough to quote" and links to the source. The value
@@ -273,7 +277,140 @@ Recorded rather than silently defaulted.
    day, never for overstatement, but no clinician or clinic staffer has read them. They
    should not go in front of the public until one has.
 5. **`_satisfied()` maps three prerequisites to questionnaire answers in code**
-   (`graph.py`, and mirrored in `plan.js`). Every other rule in this system is data. This
-   one is not, because it is the only place where "has this person already done it" needs
-   interpreting. **Default taken:** left as code with the duplication covered by the
-   parity test. If a fourth case appears, move it into the content model.
+   — **resolved, see D48.** Moved into the content model as `satisfied_when`.
+
+
+---
+
+## 9. Implementing `DECISIONS-ON-OPEN-QUESTIONS.md`
+
+Entries D43 onward carry out the owner's decisions of 2026-08-21. Each names the decision
+it implements.
+
+### D43 — D1 evaluated by static fetch, not by browser *(implements D1)*
+The decision doc recorded that the Compass could not be evaluated from the author's
+environment. It was reachable from the build environment, so it was evaluated: both sites
+are server-rendered, and their content and shipped interface strings were retrieved and
+read directly. Findings and the verdict are in `COMPASS-EVALUATION.md`.
+**One question remains open and it is the deciding one:** whether the prerequisite edges
+are populated for the disability benefits. That needs the client-side questionnaire driven
+in a browser, which a static fetch cannot do.
+**No content was authored under the block, and §8 was not rewritten.** Both wait on that
+check.
+
+### D44 — Adjustment-date staleness replaces age-based decay *(implements D5)*
+`next_adjustment` added to the claim schema. A `volatile: annual` claim is stale the day
+after its adjustment date passes without re-verification, regardless of age. Age-based
+decay at 400 days is retained for `volatile: ad-hoc` only, where no adjustment date exists.
+Validator: `volatile: annual` without `next_adjustment` is an error, as is a
+`next_adjustment` that is not after the `verified` date.
+Adjustment dates set: DTC amounts 2027-01-01, CDB indexed figures 2027-07-01, ODSP rates
+2027-07-01, TDP program year 2027-08-01.
+
+### D45 — Source URLs must be permalinks *(implements D7)*
+Validator rejects URLs that resolve to a news index, publications listing, search result,
+category browse, or bare domain root. Registry entries may set `permalink_exempt: true`
+where a publisher genuinely offers no deep link; nothing currently uses it.
+Retargeted: the 2026 DTC amounts now cite the Finance permalink; the $150 CDB supplement
+now cites the ESDC programme page, replacing the Canada Gazette index.
+
+### D46 — The clawback claim was corrected, not just its citation *(implements D8)*
+The content asserted "all provinces and territories except Alberta". That was inaccurate
+and was also a national claim in a tool that covers Ontario. Replaced with the
+Ontario-specific fact — Ontario exempts the CDB as income, so it is not deducted from ODSP
+— cited to the CBC article of 2025-05-28, whose text was confirmed to say so.
+The page now states the scope of that claim explicitly rather than implying a national one.
+**Not done:** the Disability Without Poverty clawback tracker was to be added as a
+maintained secondary source. `disabilitywithoutpoverty.ca` returns HTTP 400 to the
+pipeline's client, so it is recorded in `SOURCES.md` as wanted rather than registered with
+a URL that cannot be fetched.
+
+### D47 — ODSP figures updated and verified against source *(implements D9)*
+$1,436/month confirmed directly on ontario.ca on 2026-08-21, which also confirmed the
+"up to" framing. Components added as separate claims: $825 basic needs, $611 maximum
+shelter. Effective 2026-07-01, next adjustment 2027-07-01.
+The shelter cap is now on the page: the headline figure is a ceiling, not an entitlement,
+and someone whose rent is below the cap receives their rent.
+The figure is no longer withheld — it is current.
+
+### D48 — `satisfied_when` moved into the content model *(implements D10)*
+The three hardcoded mappings became frontmatter clauses reusing `surface_when`'s
+structure. One evaluator now serves both, in Python and in JS, both reading the same
+`graph.json`. `excluded_by` was folded into the same mechanism: a node is excluded when a
+programme that supersedes it is already satisfied, which removed the second hardcoded node
+id. A test asserts no node id appears in either evaluator module.
+
+### D49 — PDF sources handled with `pdftotext`, not a Python library *(implements D12)*
+Poppler's `pdftotext -layout` handles the tier-2 PDF sources. Chosen over pypdf or
+pdfminer because it handles rate tables better and keeps the dependency list at three
+packages; the trade is a system binary the homelab host must carry. The pipeline fails
+loudly when it is absent rather than treating an unreadable source as unchanged. Column
+padding is collapsed before hashing so a widened table column does not read as a content
+change. Round-trip verified end to end.
+**Not done:** none of the three PDFs were registered. Verified permalinks could not be
+found for the ISAC rates sheet, the ISAC health benefits guide, or the TDP guide — the
+ontario.ca TDP page links to no PDF, and ISAC's rates page 404s at the expected path.
+Registering a guessed URL would be the exact failure this project exists to prevent, so
+all three are recorded in `SOURCES.md` as wanted. The capability is built and waiting for
+them.
+
+### D50 — Unreviewed scripts are excluded from the build *(implements D6)*
+Scripts carry `clinical_review: pending|approved`. The site skips any script that is not
+approved, and program pages do not link to one. `build --include-unreviewed` renders them
+for a reviewer; the flag is not for publishing. Both current scripts are withheld, and the
+build says so on every run.
+
+### D51 — English-only reframed as a gap *(implements D4)*
+The About page and the site footer now say there is no French content and that this is a
+limitation rather than a scope decision, naming that the established tools are bilingual
+and that a French-speaking Ontarian gets nothing from this tool. The previous wording
+presented it as deliberate scoping.
+
+### D52 — Money regex bug found by the prose-figure rule *(incidental)*
+`$400,` matched as a figure because the pattern accepted a trailing comma. This produced
+false positives in the pipeline's figure diffing as well as in validation. Fixed to require
+grouped thousands.
+
+### D54 — A pipeline check that the cited page carries the figure *(new)*
+Running the corrected registry surfaced that several claims cited pages carrying no
+figures at all. Added `unsupported_claims()`: for every claim, compare its figures against
+the snapshot of the page it cites and report any that do not appear. It runs in the
+pipeline rather than the validator because it needs snapshots.
+This is the strongest accuracy check in the system. It found five real defects on its
+first run.
+
+### D55 — Claims can declare their source unconfirmed *(new)*
+`support: confirmed | unconfirmed` on a claim. Unconfirmed values are withheld from the
+site regardless of dates, with a distinct reason, and may never be force-displayed.
+Currently one: the 2026 DTC under-18 supplement of $6,032, which the Finance release does
+not mention and which no CRA page states. The base amount and credit value were both
+confirmed on that page.
+
+### D56 — The CDB maximum was stale and is corrected *(new)*
+Found by D54. Content asserted $200/month, which was the July 2025 to June 2026 figure.
+The current maximum is **$204.20/month for July 2026 to June 2027**, confirmed on the CDB
+amount page. Both income thresholds were confirmed there too.
+Worth noting against D44: the adjustment-date rule would not have caught this on its own,
+because the claim had been given a `next_adjustment` of 2027-07-01 when the adjustment it
+had already missed was 2026-07-01. An adjustment date set from the calendar rather than
+from the source is a guess. D54 is what caught it.
+
+### D57 — Claims repointed to the pages that carry them *(new)*
+Three sources added, because the obvious parent page carried no figures:
+- `cdb-amount-canada-ca` for the CDB maximum and thresholds.
+- `odsp-basic-needs-directive` and `odsp-shelter-directive` for the $825 and $611
+  components. The directives are also the operative rules, so they are a better target
+  than the summary page.
+
+### D58 — Publisher bot blocks are declared, not evaded *(new)*
+cbc.ca times out for the pipeline's identified bot client while serving browsers
+normally. Presenting a browser user-agent would get around it. That is evading an access
+control the publisher deliberately set, so the pipeline does not do it.
+Sources may declare `fetch: manual`. Those are reported under "NOT MACHINE-READABLE —
+re-verify these by hand" rather than as failures, so a real dead link stays visible.
+
+### D53 — Not done, and why
+- **D2, clinic conversations.** Requires contacting people. Owner's call.
+- **D3, domain.** Deferred by the decision doc itself until D1 returns.
+- **§8 rewrite.** Conditional on the D1 outcome, which is not settled.
+- **Approaching Prosper Canada.** Outward-facing. Owner's call.

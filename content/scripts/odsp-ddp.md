@@ -5,6 +5,12 @@ short_name: ODSP DDP script
 type: script
 for_program: odsp
 last_verified: 2026-08-21
+# Not published until a clinician or clinic staffer has read it. This script tells a
+# person what to say to a physician about their own impairment; coaching too hard
+# encourages overstatement on a federal form, too softly and the application fails on
+# the distinction the script exists to address. Neither the author nor the build has
+# standing to certify that. See DECISIONS-ON-OPEN-QUESTIONS.md D6.
+clinical_review: pending
 third_party: Approved health care professional
 sources: [odsp-ddp-ontario-ca, odsp-eligibility-ontario-ca]
 ---

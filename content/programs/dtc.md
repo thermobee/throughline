@@ -27,6 +27,8 @@ third_party:
     its own. See the T2201 script.
 timeline:
   note: "CRA processing time varies. The medical practitioner's turnaround is usually the longer half."
+satisfied_when:
+  - q_dtc_status: [approved]
 surface_when:
   - q_dtc_status: [never, unsure, denied]
 claims:
@@ -36,6 +38,7 @@ claims:
     kind: amount
     effective: "2026-01-01"
     volatile: annual
+    next_adjustment: "2027-01-01"
     source: finance-release-2026-05-29
     verified: "2026-08-21"
   - id: dtc-federal-credit-2026
@@ -44,6 +47,7 @@ claims:
     kind: amount
     effective: "2026-01-01"
     volatile: annual
+    next_adjustment: "2027-01-01"
     source: finance-release-2026-05-29
     verified: "2026-08-21"
   - id: dtc-child-supplement-2026
@@ -52,8 +56,13 @@ claims:
     kind: amount
     effective: "2026-01-01"
     volatile: annual
+    next_adjustment: "2027-01-01"
     source: finance-release-2026-05-29
     verified: "2026-08-21"
+    # The Finance release carries the $10,341 base and the $1,448 credit but not this
+    # figure, and neither CRA page states any amount. Withheld until sourced.
+    support: unconfirmed
+    note: "Cited source not confirmed to carry this figure. See docs/SOURCES.md."
   - id: dtc-t2201-version-cutoff
     label: Oldest accepted printing of Form T2201
     value: "2023 printing or later"

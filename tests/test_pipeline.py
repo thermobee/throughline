@@ -63,13 +63,36 @@ class TestCadence(unittest.TestCase):
                 self.assertIn(source.cadence, CADENCE_DAYS)
 
 
+class TestClaimSupport(unittest.TestCase):
+    """DECISIONS.md D54/D55: a claim must be carried by the page it cites."""
+
+    def setUp(self):
+        self.corpus = load_corpus()
+
+    def test_unconfirmed_claims_are_withheld_whatever_the_dates(self):
+        today = dt.date(2026, 8, 21)
+        for node, claim in self.corpus.claims():
+            if claim.support != "confirmed":
+                with self.subTest(claim=claim.id):
+                    self.assertFalse(claim.is_stale(today))  # fresh by date
+                    self.assertIn("Withheld", claim.display_value(today))  # withheld anyway
+
+    def test_claim_check_reports_a_figure_missing_from_its_source(self):
+        from throughline.pipeline.report import unsupported_claims
+
+        reported = unsupported_claims(self.corpus)
+        # Whatever it finds, anything it reports must be flagged in content already.
+        for line in reported:
+            self.assertIn("already marked unconfirmed", line, f"unflagged defect: {line}")
+
+
 class TestReport(unittest.TestCase):
     def setUp(self):
         self.corpus = load_corpus()
 
     def test_report_names_what_breaks(self):
         """A caseworker reading a diff needs to know which assertions depend on it."""
-        citing = claims_citing(self.corpus, "cdb-canada-ca")
+        citing = claims_citing(self.corpus, "cdb-amount-canada-ca")
         self.assertTrue(citing)
         self.assertTrue(any("cdb-max-monthly" in c for c in citing))
 
@@ -84,8 +107,18 @@ class TestReport(unittest.TestCase):
         self.assertNotIn("updated content", report.lower())
 
     def test_quiet_run_says_so(self):
+        """Quiet means nothing fetched changed AND no claim is unsupported. The live
+        corpus currently has one unsupported claim, so an empty corpus is used to
+        exercise the quiet path."""
+        from throughline.content import Corpus
+
+        empty = Corpus(nodes={}, sources={}, checks=[], questions=[], scripts={})
+        self.assertIn("No change. No action.", render_report(empty, [], dt.date(2026, 8, 21)))
+
+    def test_a_live_unsupported_claim_keeps_the_run_noisy(self):
         report = render_report(self.corpus, [], dt.date(2026, 8, 21))
-        self.assertIn("No change. No action.", report)
+        self.assertIn("CLAIMS NOT FOUND ON THE PAGE THEY CITE", report)
+        self.assertNotIn("No change. No action.", report)
 
 
 if __name__ == "__main__":

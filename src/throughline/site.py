@@ -85,6 +85,7 @@ def graph_payload(corpus: Corpus, today: dt.date) -> dict:
                 "excluded_by": n.excluded_by,
                 "sequence_weight": n.sequence_weight,
                 "surface_when": n.surface_when,
+                "satisfied_when": n.satisfied_when,
                 "url": f"/programs/{n.id}/",
                 "apply_route": n.apply.get("route", ""),
                 "third_party_who": n.third_party.get("who", ""),
@@ -101,7 +102,12 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def build(corpus: Corpus | None = None, output: Path | None = None, today: dt.date | None = None) -> Path:
+def build(
+    corpus: Corpus | None = None,
+    output: Path | None = None,
+    today: dt.date | None = None,
+    include_unreviewed: bool = False,
+) -> Path:
     corpus = corpus or load_corpus()
     output = output or OUTPUT_DIR
     today = today or dt.date.today()
@@ -150,13 +156,15 @@ def build(corpus: Corpus | None = None, output: Path | None = None, today: dt.da
                 node=node,
                 unlocks=unlocked_by(corpus, node.id),
                 blockers=[corpus.nodes[r] for r in node.requires if r in corpus.nodes],
-                scripts=corpus.scripts_for(node.id),
+                scripts=corpus.scripts_for(node.id, include_unreviewed),
                 node_sources=[corpus.sources[s] for s in node.sources if s in corpus.sources],
             ),
         )
 
     script_tpl = env.get_template("script.html")
     for script in corpus.scripts.values():
+        if not (include_unreviewed or script.publishable):
+            continue
         _write(
             output / "scripts" / script.id / "index.html",
             script_tpl.render(
