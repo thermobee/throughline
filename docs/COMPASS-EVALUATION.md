@@ -132,3 +132,56 @@ ten-minute check and it decides whether this repository should exist.
 
 **Not done here, deliberately:** no contact with Prosper Canada, and no §8 rewrite. Both
 are decisions for the owner, not the build.
+
+---
+
+# RESOLVED, 2026-08-22 — outcome one
+
+The owner settled Q1 from the sites' own published content. **The edges are populated.**
+
+- The **parent Wayfinder's CDB page** states the benefit supports working-age persons with
+  disabilities **who have been approved for the Disability Tax Credit**, and that those
+  approved receive a letter with an application code and instructions. That is the
+  DTC → CDB prerequisite, in production.
+- The **Compass DTC introduction** states the gateway from the other side: the DTC can open
+  the door to other programs, it is required to open an RDSP, and it may lead to the Canada
+  Workers Benefit disability supplement and the Child Disability Benefit. That is the
+  gateway set.
+
+**Where this evaluation was wrong.** It checked the Compass CDB page, found no prerequisite
+language, and did not check the parent Wayfinder's CDB page, where the prerequisite lives.
+The method — static fetch of the pages a static fetch could reach — was too narrow, and the
+conclusion "capability confirmed, specific edge unconfirmed" was an artefact of that, not a
+finding about their product.
+
+**Two further corrections, both against us.**
+
+1. **Q5 was wrong at the parent level.** They do state amounts. Their CDB page carries
+   $204.20 per month and $2,450.00 annually, July to June. The claim that they sidestep
+   staleness by omitting figures held only for the Compass pages sampled.
+2. **DTC retroactivity is theirs too.** Their eligibility page tells users that if they did
+   not know about the DTC in the previous ten tax years they may be able to get money back,
+   sometimes as much as $15,000. This was the second-highest-value detection in the build
+   doc, in §4.
+
+**One correction to the record, in the other direction.** The note that "our claim still
+says $200" describes the state before commit `3e6b8e3`. The pipeline's claim-vs-source
+check caught that figure sitting at the superseded launch value and it was corrected to
+$204.20 on 2026-08-21, merged in PR #2. Both tools now carry the same current figure. That
+does not change the verdict; it is only the log being accurate.
+
+## Verdict
+
+Sequencing, gateway framing, denial guidance, third-party scripting, retroactivity and
+current figures are all theirs. Against the pre-committed rule this is **outcome one: stop,
+and contribute upstream.**
+
+**The clawback fact is the one thing that survives.** Nothing on their pages names it, and
+it is a real barrier rather than an information gap: ISAC's executive director reported
+hearing from people across Ontario who feared the federal benefit would reduce their
+provincial supports. Ontario's news release of 27 May 2025 states the government intends to
+exempt the CDB as income, so recipients see no reduction in provincial payments, covering
+ODSP, Ontario Works and ACSD.
+
+It is written up as a note in `PROSPER-CANADA-NOTE.md`. **No one is being contacted.**
+The note is held as a draft, unsent, with no outreach planned.

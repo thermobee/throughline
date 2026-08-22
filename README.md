@@ -1,5 +1,27 @@
 # Throughline
 
+**Status: halted, 2026-08-22. Not in development, and should not be resumed as an
+independent product.**
+
+A hands-on evaluation found that Prosper Canada's Benefits Wayfinder and Disability
+Benefits Compass already do this: prerequisite and gateway sequencing, DTC-to-CDB ordering,
+denial guidance, third-party scripting for the T2201, ten-year DTC retroactivity, and
+current indexed figures. They are bilingual, funded, four years old, and used by around
+70,000 people. See [`docs/COMPASS-EVALUATION.md`](docs/COMPASS-EVALUATION.md).
+
+The decision rule for that outcome was committed in advance, before the evaluation ran, and
+it says stop and contribute upstream. One finding survives — the CDB clawback fear in
+Ontario, which neither of their tools addresses — and it is written up in
+[`docs/PROSPER-CANADA-NOTE.md`](docs/PROSPER-CANADA-NOTE.md).
+
+**Nobody has been contacted and no outreach is planned.** That note is an unsent draft,
+kept so the finding is not lost.
+
+The code below works and the tests pass. It is kept as a record and because the freshness
+pipeline may be worth contributing separately. No new content should be authored.
+
+---
+
 An ordered path through federal and Ontario disability programs.
 
 There are two separate disability determinations in Ontario. They use different tests,
