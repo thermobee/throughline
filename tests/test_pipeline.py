@@ -5,7 +5,7 @@ import datetime as dt
 import unittest
 
 from throughline.content import Source, load_corpus
-from throughline.pipeline.extract import figures, to_text
+from freshness.extract import figures, to_text
 from throughline.pipeline.fetch import CADENCE_DAYS, due
 from throughline.pipeline.report import claims_citing, render_report
 from throughline.pipeline.fetch import FetchResult

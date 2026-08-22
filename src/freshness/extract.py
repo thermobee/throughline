@@ -1,8 +1,12 @@
-"""Reduce a fetched page to comparable text.
+"""Reduce a fetched page to text stable enough to diff.
 
-Change detection on raw HTML is useless: analytics tokens, session ids, and rotating
-build stamps change on every request and would flag every page every day. The point is
-to notice when the *stated rules* change.
+Change detection on raw HTML is useless. Analytics tokens, session ids, CSP nonces and
+rotating build stamps change on every request, so a naive hash flags every page every
+day and the review queue becomes noise within a week. What is wanted is notice when the
+*stated content* changes.
+
+The same reasoning applies to PDFs, where `pdftotext` pads table columns with runs of
+spaces that shift whenever any cell widens.
 """
 
 from __future__ import annotations
@@ -60,10 +64,14 @@ PERCENT = re.compile(r"\b\d{1,3}(?:\.\d+)?\s?%")
 
 
 def figures(text: str) -> set[str]:
-    """Dollar amounts and percentages on a page.
+    """Dollar amounts and percentages in a piece of text.
 
-    A change here is categorically more urgent than a change in prose: build-doc.md s9
-    treats a stale figure as worse than no figure.
+    A change here is categorically more urgent than a change in prose. Prose drifts;
+    figures are what readers act on, and a superseded figure is worse than no figure.
+
+    Currency-symbol amounts and percentages only. Bare integers are deliberately not
+    matched: they appear constantly in navigation, dates and counts, and matching them
+    would drown the signal.
     """
     return {m.group(0).replace(" ", "") for m in MONEY.finditer(text)} | {
         m.group(0).replace(" ", "") for m in PERCENT.finditer(text)
@@ -71,9 +79,12 @@ def figures(text: str) -> set[str]:
 
 
 class PdfExtractionUnavailable(RuntimeError):
-    """No PDF text extractor on this machine. Fatal for tier-2 sources rather than
-    silently skipped: build-doc.md s9 names the TDP guide and the ISAC health benefits
-    guide as PDF-only, and a source that cannot be read cannot be watched."""
+    """No PDF text extractor on this machine.
+
+    Raised rather than swallowed. Where a source publishes only as PDF, silently
+    skipping it means the pipeline reports success while watching nothing — the same
+    failure mode as treating an unchecked claim as a passing one.
+    """
 
 
 PDFTOTEXT = "pdftotext"

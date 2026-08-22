@@ -466,3 +466,40 @@ before it goes anywhere.
 JavaScript application returning an identical shell for every path, including invented
 ones, so a 200 proves nothing. The note carries a marked placeholder rather than a guessed
 URL.
+
+
+### D62 — Wind-down and salvage, 2026-08-22
+Carrying out the wind-down instructions. Order as given: figure, README, extraction, freeze.
+
+**No new life event, and none is coming.** The expansion plan — seniors, then caregivers,
+then families with a disabled child — is three of the Benefits Wayfinder's twelve existing
+starting points. Building any of them repeats the disability duplication once per life
+event. The standing rule from here: **the duplication check runs before the content
+authoring, not after it.**
+
+**§1, the CDB figure.** Already correct on `main`: $204.20/month with
+`next_adjustment: 2027-07-01`, corrected in `3e6b8e3` and merged in PR #2, caught at the
+time by the claim-vs-source check. Re-verified live against the federal source on
+2026-08-22 rather than taken on trust.
+That re-verification found something new: **the federal page contradicts itself.** It
+states the current monthly maximum while its calculation formula and every worked example
+still subtract from the superseded annual base of $2,400. Three annual figures are in
+circulation and none is citable — $2,400 (stated, superseded), $2,450.40 (monthly × 12,
+stated nowhere), $2,450.00 (carried by the Wayfinder, matching neither). **No annual figure
+is asserted.** Recorded in `SOURCES.md`.
+
+**§2, the extraction.** `src/freshness/` now holds the mechanism, importing nothing from
+this project. `src/throughline/pipeline/` is reduced to adapters supplying paths and
+mapping the Corpus onto it. Two tests enforce the boundary: one fails if any file mentions
+the host project, another if any mentions the domain. Both fired during the work and both
+found real leaks. Technique written up in `FRESHNESS-PIPELINE.md` as documentation, with
+the mistakes included — the guessed adjustment date and CI silently verifying nothing are
+the two most useful things in it.
+
+**§3, the README.** Rewritten to lead with the archive notice and to send anyone arriving
+for help to the Wayfinder and the Compass. That is a redirect in a README, not outreach.
+
+**§4, freeze.** Content, graph, questionnaire and tests left as they are. Tagged. The
+clinical review gate stays on: both scripts remain `clinical_review: pending` and excluded
+from every build. Since no review will be sought, they never ship. That is the correct
+outcome, not an unfinished one.

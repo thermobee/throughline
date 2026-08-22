@@ -1,97 +1,109 @@
 # Throughline
 
-**Status: halted, 2026-08-22. Not in development, and should not be resumed as an
-independent product.**
-
-A hands-on evaluation found that Prosper Canada's Benefits Wayfinder and Disability
-Benefits Compass already do this: prerequisite and gateway sequencing, DTC-to-CDB ordering,
-denial guidance, third-party scripting for the T2201, ten-year DTC retroactivity, and
-current indexed figures. They are bilingual, funded, four years old, and used by around
-70,000 people. See [`docs/COMPASS-EVALUATION.md`](docs/COMPASS-EVALUATION.md).
-
-The decision rule for that outcome was committed in advance, before the evaluation ran, and
-it says stop and contribute upstream. One finding survives — the CDB clawback fear in
-Ontario, which neither of their tools addresses — and it is written up in
-[`docs/PROSPER-CANADA-NOTE.md`](docs/PROSPER-CANADA-NOTE.md).
-
-**Nobody has been contacted and no outreach is planned.** That note is an unsent draft,
-kept so the finding is not lost.
-
-The code below works and the tests pass. It is kept as a record and because the freshness
-pipeline may be worth contributing separately. No new content should be authored.
+**Archived, 2026-08-22. Not maintained. Do not rely on the figures in this repository.**
 
 ---
 
-An ordered path through federal and Ontario disability programs.
+## If you are looking for help with a disability benefit
 
-There are two separate disability determinations in Ontario. They use different tests,
-they are run by different governments, and they do not talk to each other. A person
-approved for one is frequently eligible for the other and does not know it. This tool
-exists to catch that, and to put the rest of the chain in the order it has to happen in.
+Go here instead. These are maintained, bilingual, and used by frontline workers across
+Canada:
 
-Specification: [`build-doc.md`](build-doc.md). Everything else here implements it.
+- **[Benefits Wayfinder](https://benefitswayfinder.org)** — benefits across twelve life
+  situations, with prerequisites and what each one unlocks.
+- **[Disability Benefits Compass](https://disability.benefitswayfinder.org)** — the
+  disability-specific companion, including what to do if a Disability Tax Credit
+  application is denied and how to help a practitioner complete the T2201.
 
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — every decision made and feature built
-- [`docs/SOURCES.md`](docs/SOURCES.md) — every source material used
+Both are from Prosper Canada. Nothing in this repository is a substitute for either, and
+the content here is no longer checked.
+
+---
+
+## What this is
+
+A content graph and a freshness pipeline for federal and Ontario disability benefits.
+
+Programs are one Markdown file each, carrying dependency edges and a `last_verified` date,
+with a source URL and a verification date on every individual figure. A topological sort
+over those edges produces an ordered sequence of actions rather than a list of programs. A
+questionnaire runs in the browser against a static graph, so no answers are transmitted or
+stored. A pipeline re-fetches every cited government page on a per-source cadence, diffs
+it, and flags changes for human review without ever publishing.
+
+## What happened
+
+The landscape survey was run *after* the build rather than before it.
+
+A hands-on evaluation found that the Benefits Wayfinder and the Disability Benefits
+Compass already cover this ground: prerequisite and gateway sequencing, DTC-to-CDB
+ordering, denial guidance, third-party scripting for the T2201, ten-year DTC
+retroactivity, and current indexed figures. They are bilingual, funded, four years old,
+and used by roughly 70,000 people.
+
+The decision rule for that outcome had been committed in advance, before the evaluation
+ran, and it said stop. The full evaluation, including where it was wrong and had to be
+corrected, is in [`docs/COMPASS-EVALUATION.md`](docs/COMPASS-EVALUATION.md).
+
+**Nobody has been contacted about any of this, and no outreach is planned.**
+
+The lesson is cheap to state and was expensive to learn: **the duplication check belongs
+before the content authoring, not after it.**
+
+## What is still useful
+
+[`src/freshness/`](src/freshness/) — the pipeline, extracted so it stands alone. It is not
+specific to benefits, to Ontario, or to this project; a test fails if that changes.
+
+The part worth having is `claims_against_snapshots`: it verifies that a cited page
+*actually states* the value being claimed. Schema validation only confirms a claim is
+well-formed, which can be true of a claim that is entirely false. On its first run this
+found five real defects, including a figure sitting at a superseded value.
+
+The technique is written up in
+[`docs/FRESHNESS-PIPELINE.md`](docs/FRESHNESS-PIPELINE.md) as documentation, not as a
+proposal to anybody.
+
+## What the content is not
+
+Not a maintained public resource. Not authoritative. Not checked after 2026-08-22.
+
+Figures in this repository were correct when verified and carry the date they were
+verified, but nothing is re-checking them now, and at least one is deliberately withheld
+for lack of a confirmed source. The two third-party scripts — what to say to a physician
+about the T2201, and to a health professional about the ODSP determination package —
+**were never clinically reviewed and are excluded from every build.** That has not changed
+and will not: an unreviewed script telling someone what to say about their own impairment
+does not become safe because a project ended.
+
+---
 
 ## Layout
 
 ```
-build-doc.md            the specification
-content/
-  programs/*.md         one file per program, frontmatter + prose
-  sources.yaml          the source registry, watched by the pipeline
-  checks.yaml           cross-jurisdiction detections
-  questions.yaml        the self-report questionnaire
-  scripts/*.md          what to say to a doctor, an assessor, a caseworker
-src/throughline/
-  content.py            load and parse the content layer
-  validate.py           refuses to publish unsound content
-  graph.py              topological sort over declared dependencies
-  checks.py             evaluate checks and surface programs
-  site.py               static site renderer
-  pipeline/             fetch, extract, diff, report
-templates/, static/     the front end
-tests/                  30 tests, including browser/server parity
-deploy/                 hardened systemd units for the homelab pipeline
+build-doc.md            the original specification
+content/                programs, sources, checks, questionnaire (frozen)
+src/freshness/          the reusable pipeline — no domain knowledge
+src/throughline/        content model, sequencing, validation, site
+docs/
+  COMPASS-EVALUATION.md    why this stopped
+  FRESHNESS-PIPELINE.md    the technique, written up
+  DECISIONS.md             every decision made during the build
+  DECISIONS-ON-OPEN-QUESTIONS.md
+  SOURCES.md               every source used, and what stayed unresolved
+tests/                  55 tests, including browser/server parity
 ```
 
-## Use
+## Running it
 
 ```
 make validate   # check the content layer
 make test       # run the suite
-make build      # validate, test, then render into site/
-make serve      # preview on :8000
+make build      # validate, test, render into site/
 make fresh      # freshness pipeline (network; never publishes)
-make urls       # confirm every source URL resolves
 ```
-
-Terminal questionnaire, no browser needed:
-
-```
-PYTHONPATH=src python3 -m throughline check \
-  -a q_odsp_status=receiving -a q_dtc_status=never -a q_ontario=yes
-```
-
-## The rules this codebase enforces on itself
-
-- No figure without a source id and a verification date. A test fails the build if a
-  dollar sign appears anywhere in the Python.
-- A figure unverified for more than 400 days is withheld from the site rather than
-  quoted. A stale figure is worse than no figure.
-- The build refuses to render if content validation fails.
-- The pipeline may notice that a government page changed. It may not change content.
-  Publishing is a human commit, always.
-- Nothing here determines eligibility, gives tax or legal advice, or acts as the system
-  of record. Every claim links out.
 
 ## Privacy
 
 The questionnaire runs in the browser against a static file. No answer is transmitted,
 stored, or logged. There is no account and no linking to any government record.
-
-## Scope
-
-v1 is federal programs plus the Ontario layer, one life event, English only. Not Quebec,
-not other provinces, and no attempt to reach people outside the tax system.

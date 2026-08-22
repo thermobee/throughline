@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 from .content import Corpus
 from .graph import CycleError, topological_order
-from .pipeline.extract import figures
+from freshness.extract import figures
 
 # Days after which a claim is treated as stale. Indexed figures move in January and
 # July (build-doc.md s9), so anything unverified for longer than roughly two
@@ -222,29 +222,28 @@ def _prose_figures_are_claims(corpus: Corpus, today: dt.date) -> list[Finding]:
     Prose may repeat a figure, but only one that exists as a dated, sourced claim on the
     same node, and only while that claim is still fresh.
     """
+    from freshness.verify import prose_figures_not_claimed
+
     out = []
     for node in corpus.nodes.values():
-        claimed = {f for claim in node.claims for f in figures(claim.value)}
-        stale = {
+        unbacked = prose_figures_not_claimed(node.body, [c.value for c in node.claims])
+        for figure in sorted(unbacked):
+            out.append(
+                Finding("error", "prose-figure", node.id, f"{figure} in prose is not a claim on this node")
+            )
+        withheld = {
             f
             for claim in node.claims
-            if claim.is_stale(today)
+            if claim.is_stale(today) or claim.support != "confirmed"
             for f in figures(claim.value)
         }
-        for figure in sorted(figures(node.body)):
-            if figure not in claimed:
-                out.append(
-                    Finding("error", "prose-figure", node.id, f"{figure} in prose is not a claim on this node")
+        for figure in sorted(figures(node.body) & withheld):
+            out.append(
+                Finding(
+                    "error", "prose-figure", node.id,
+                    f"{figure} in prose restates a claim the site withholds",
                 )
-            elif figure in stale:
-                out.append(
-                    Finding(
-                        "error",
-                        "prose-figure",
-                        node.id,
-                        f"{figure} in prose restates a stale claim the site withholds",
-                    )
-                )
+            )
     return out
 
 
