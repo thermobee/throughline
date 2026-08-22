@@ -77,13 +77,42 @@ class TestClaimSupport(unittest.TestCase):
                     self.assertFalse(claim.is_stale(today))  # fresh by date
                     self.assertIn("Withheld", claim.display_value(today))  # withheld anyway
 
-    def test_claim_check_reports_a_figure_missing_from_its_source(self):
-        from throughline.pipeline.report import unsupported_claims
+    def test_claim_check_catches_a_figure_missing_from_its_source(self):
+        """Deterministic: writes its own snapshots rather than depending on a prior
+        pipeline run, so it runs identically in CI where none exist."""
+        import tempfile
+        from pathlib import Path
 
-        reported = unsupported_claims(self.corpus)
-        # Whatever it finds, anything it reports must be flagged in content already.
-        for line in reported:
-            self.assertIn("already marked unconfirmed", line, f"unflagged defect: {line}")
+        from throughline.pipeline.report import check_claims_against_snapshots
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            # Give every cited source a snapshot containing its claim's own figures,
+            # except one, which gets a page that does not mention them.
+            victim = None
+            for node, claim in self.corpus.claims():
+                if victim is None and figures(claim.value):
+                    victim = f"{node.id}/{claim.id}"
+                    (tmp / f"{claim.source}.txt").write_text("this page states no amounts")
+                    continue
+                path = tmp / f"{claim.source}.txt"
+                path.write_text(path.read_text() + " " + claim.value if path.exists() else claim.value)
+
+            unsupported, unverifiable = check_claims_against_snapshots(self.corpus, tmp)
+            self.assertEqual(unverifiable, [], "every source had a snapshot written")
+            self.assertTrue(any(line.startswith(victim) for line in unsupported), unsupported)
+
+    def test_a_missing_snapshot_is_reported_not_silently_passed(self):
+        """A claim that was never checked must not look like a claim that passed."""
+        import tempfile
+        from pathlib import Path
+
+        from throughline.pipeline.report import check_claims_against_snapshots
+
+        with tempfile.TemporaryDirectory() as tmp:
+            unsupported, unverifiable = check_claims_against_snapshots(self.corpus, Path(tmp))
+            self.assertEqual(unsupported, [])
+            self.assertTrue(unverifiable, "no snapshots at all must report as unchecked")
 
 
 class TestReport(unittest.TestCase):
@@ -115,10 +144,15 @@ class TestReport(unittest.TestCase):
         empty = Corpus(nodes={}, sources={}, checks=[], questions=[], scripts={})
         self.assertIn("No change. No action.", render_report(empty, [], dt.date(2026, 8, 21)))
 
-    def test_a_live_unsupported_claim_keeps_the_run_noisy(self):
+    def test_an_unchecked_claim_keeps_the_run_noisy(self):
+        """Whether snapshots exist or not, the live corpus must not report as quiet:
+        either a claim is unsupported, or it has not been checked."""
         report = render_report(self.corpus, [], dt.date(2026, 8, 21))
-        self.assertIn("CLAIMS NOT FOUND ON THE PAGE THEY CITE", report)
         self.assertNotIn("No change. No action.", report)
+        self.assertTrue(
+            "CLAIMS NOT FOUND ON THE PAGE THEY CITE" in report
+            or "COULD NOT CHECK" in report
+        )
 
 
 if __name__ == "__main__":

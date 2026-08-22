@@ -41,30 +41,38 @@ def write_diff(source_id: str, previous: str, current: str) -> Path | None:
     return path
 
 
-def unsupported_claims(corpus: Corpus) -> list[str]:
-    """Claims whose figure does not appear on the page they cite.
+def check_claims_against_snapshots(
+    corpus: Corpus, snapshot_dir: Path | None = None
+) -> tuple[list[str], list[str]]:
+    """Compare every claim's figures against the page it cites.
 
-    This is the strongest accuracy check available here, and it is what caught the
-    2026 DTC under-18 supplement being attributed to a release that does not mention
-    it. It only runs against snapshots, so it lives in the pipeline rather than the
-    build-time validator.
+    This is the strongest accuracy check here: it caught the 2026 DTC under-18
+    supplement being attributed to a release that does not mention it, and the CDB
+    maximum still sitting at the superseded launch figure.
+
+    Returns (unsupported, unverifiable). The second list matters as much as the first:
+    a claim whose snapshot is missing has not been checked, and reporting silence for
+    it would let a figure go unverified forever while the run looks clean.
     """
-    out = []
+    snapshot_dir = snapshot_dir or SNAPSHOT_DIR
+    unsupported: list[str] = []
+    unverifiable: list[str] = []
+
     for node, claim in corpus.claims():
         wanted = figures(claim.value)
         if not wanted:
             continue  # a rule, not a figure
-        snapshot = SNAPSHOT_DIR / f"{claim.source}.txt"
+        snapshot = snapshot_dir / f"{claim.source}.txt"
         if not snapshot.exists():
+            unverifiable.append(f"{node.id}/{claim.id}: no snapshot of {claim.source}")
             continue
-        present = figures(snapshot.read_text(encoding="utf-8"))
-        missing = wanted - present
+        missing = wanted - figures(snapshot.read_text(encoding="utf-8"))
         if missing:
             marker = "" if claim.support == "confirmed" else "  [already marked unconfirmed]"
-            out.append(
+            unsupported.append(
                 f"{node.id}/{claim.id}: {', '.join(sorted(missing))} not found on {claim.source}{marker}"
             )
-    return out
+    return unsupported, unverifiable
 
 
 def render_report(corpus: Corpus, results: list[FetchResult], today: dt.date) -> str:
@@ -101,10 +109,14 @@ def render_report(corpus: Corpus, results: list[FetchResult], today: dt.date) ->
     blocked = [r for r in failed if r.manual]
     broken = [r for r in failed if not r.manual]
 
-    unsupported = unsupported_claims(corpus)
+    unsupported, unverifiable = check_claims_against_snapshots(corpus)
     if unsupported:
         lines += ["CLAIMS NOT FOUND ON THE PAGE THEY CITE", "-" * 60]
         lines += [f"  {line}" for line in unsupported] + [""]
+
+    if unverifiable:
+        lines += ["COULD NOT CHECK — no snapshot for the cited page", "-" * 60]
+        lines += [f"  {line}" for line in unverifiable] + [""]
 
     if broken:
         lines += ["FETCH FAILED — a dead source is a broken citation", "-" * 60]
@@ -114,7 +126,7 @@ def render_report(corpus: Corpus, results: list[FetchResult], today: dt.date) ->
         lines += ["NOT MACHINE-READABLE — re-verify these by hand", "-" * 60]
         lines += [f"  {r.source_id}: {r.url}" for r in blocked] + [""]
 
-    if not changed and not failed and not unsupported:
+    if not changed and not failed and not unsupported and not unverifiable:
         lines.append("No change. No action.")
 
     lines += [

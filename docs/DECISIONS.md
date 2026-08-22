@@ -409,6 +409,18 @@ control the publisher deliberately set, so the pipeline does not do it.
 Sources may declare `fetch: manual`. Those are reported under "NOT MACHINE-READABLE —
 re-verify these by hand" rather than as failures, so a real dead link stays visible.
 
+### D59 — An unchecked claim must not look like a passing one *(found by CI)*
+CI caught this, and it was a real defect rather than a flaky test. `unsupported_claims()`
+skipped any claim whose source snapshot was missing. Snapshots are gitignored, so in CI
+there are none, so the strongest accuracy check in the system silently verified nothing
+and reported success.
+Split into `check_claims_against_snapshots()` returning both unsupported and
+**unverifiable** claims, with its own report section. A claim that was never checked is now
+as visible as one that failed.
+Both tests were rewritten to write their own snapshots into a temp directory, so they are
+deterministic and test the same thing locally and in CI rather than depending on whether a
+pipeline run happened to have been made first.
+
 ### D53 — Not done, and why
 - **D2, clinic conversations.** Requires contacting people. Owner's call.
 - **D3, domain.** Deferred by the decision doc itself until D1 returns.
